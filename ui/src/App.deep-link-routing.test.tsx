@@ -57,7 +57,7 @@ vi.mock("./pages/Issues", () => ({ Issues: () => <div>TASKS_PAGE</div> }));
 
 const PAP_COMPANY = {
   id: "company-1",
-  name: "Paperclip",
+  name: "BIP Capital",
   issuePrefix: "PAP",
   status: "active",
 };

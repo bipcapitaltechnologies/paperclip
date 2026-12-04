@@ -691,7 +691,8 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
           data-mobile-drawer="true"
           inert={!sidebarOpen}
           className={cn(
-            "fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden bg-background pt-(--sz-safe-top) transition-transform duration-100 ease-out",
+            // `dark`: the BIP Capital navigation drawer is a dark surface in both themes.
+            "dark fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden bg-background pt-(--sz-safe-top) transition-transform duration-100 ease-out",
             sidebarOpen ? "translate-x-0" : "-translate-x-full",
           )}
         >

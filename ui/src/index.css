@@ -4,27 +4,25 @@
 
 /* offline-recovery:start */
 .paperclip-offline {
-  --offline-background: #171716;
-  --offline-foreground: #fafafa;
-  --offline-muted: #a3a3a3;
-  --offline-control: #262626;
-  --offline-control-hover: #333333;
-  --offline-border: #404040;
-  --offline-focus: #6995ff;
-  --offline-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* BIP Capital dark surface: Dark Blue-Grey, light text, orange accent. */
+  --offline-background: #1C252C;
+  --offline-foreground: #F7F9F4;
+  --offline-muted: #7B99B0;
+  --offline-control: #F05D3C;
+  --offline-control-hover: #FFC744;
+  --offline-control-foreground: #000000;
+  --offline-border: #F05D3C;
+  --offline-focus: #FFC744;
+  --offline-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --offline-heading-font: "Chronicle Disp Comp", "Chronicle Display", Georgia, serif;
   --offline-space: 1.5rem;
   --offline-identity-gap: calc(var(--offline-space) * 0.8);
   --offline-message-gap: calc(var(--offline-space) * 0.75);
   --offline-copy-gap: 0.75rem;
   --offline-title-size: 1.75rem;
   --offline-body-size: 0.9375rem;
-  --offline-character-size: 9.6rem;
-  --offline-character-outer-start: #252525;
-  --offline-character-outer-end: #686c6e;
-  --offline-character-inner-start: #292929;
-  --offline-character-inner-end: #727679;
-  --offline-character-face: #333333;
-  --offline-character-tear: #f6fdff;
+  --offline-character-size: 4rem;
+  --offline-mark: #F05D3C;
   --offline-content-width: 32rem;
   --offline-control-height: 2.75rem;
   --offline-radius: 0.5rem;
@@ -76,6 +74,7 @@
 }
 .paperclip-offline h1 {
   margin: 0;
+  font-family: var(--offline-heading-font);
   font-size: var(--offline-title-size);
   font-weight: var(--offline-weight);
   line-height: var(--offline-heading-leading);
@@ -93,7 +92,7 @@
   border: var(--offline-stroke) solid var(--offline-border);
   border-radius: var(--offline-radius);
   background: var(--offline-control);
-  color: inherit;
+  color: var(--offline-control-foreground);
   font: inherit;
   font-weight: var(--offline-weight);
   cursor: pointer;
@@ -106,22 +105,6 @@
   outline-offset: var(--offline-focus-offset);
 }
 /* offline-recovery:end */
-
-@font-face {
-  font-family: "InterVariable";
-  src: url("/fonts/InterVariable.woff2") format("woff2");
-  font-display: swap;
-  font-style: normal;
-  font-weight: 100 900;
-}
-
-@font-face {
-  font-family: "InterVariable";
-  src: url("/fonts/InterVariable-Italic.woff2") format("woff2");
-  font-display: swap;
-  font-style: italic;
-  font-weight: 100 900;
-}
 
 @font-face {
   font-family: "Paper Mono";
@@ -154,7 +137,9 @@
 }
 
 @theme inline {
-  --font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* BIP Capital type pairing: Helvetica Neue for body/labels/data,
+     Chronicle Disp Comp (Georgia fallback, never another sans) for titles. */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -197,7 +182,7 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --font-heading: var(--font-sans);
+  --font-heading: "Chronicle Disp Comp", "Chronicle Display", Georgia, serif;
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
@@ -225,52 +210,80 @@
   --composer-effort-press-scale: 1.16;
   --composer-effort-halo: 0 0 0 calc(var(--spacing) * 1.5) color-mix(in oklab, var(--tc-mode-ask) 14%, transparent);
   --radius: 0.5rem;
-  --background: oklch(1 0 0);
+
+  /* BIP Capital brand palette (bip-capital-brand-reference). Theme-independent
+     primitives; the semantic tokens below map onto them. */
+  --bip-dark: #1C252C;
+  --bip-orange: #F05D3C;
+  --bip-yellow: #FFC744;
+  --bip-grey: #C1C4C7;
+  --bip-mid-blue-grey: #7B99B0;
+  --bip-orange-light: #FFBFB0;
+  --bip-yellow-light: #F9E4B4;
+  --bip-grey-light: #E9F0F7;
+  --bip-white: #FFFFFF;
+  --bip-text-on-dark: #F7F9F4;
+  --bip-text-on-light: #000000;
+  --bip-muted-on-light: #888888;
+  /* Chart-only colors: data visualization only, never surfaces or text. */
+  --bip-chart-teal: #3D7C6D;
+  --bip-chart-teal-light: #B8D9D1;
+  --bip-chart-steel-blue: #395871;
+  --bip-chart-sky-blue: #7FADCE;
+  --bip-chart-deep-red: #BE1F0A;
+  --bip-chart-warm-grey: #7E858A;
+
+  /* Light content surfaces lead; orange is the dominant accent. */
+  --background: var(--bip-white);
   --background-alt: var(--muted);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --collection-filter-active: var(--color-blue-600);
-  --collection-filter-badge: var(--color-blue-600);
-  --collection-filter-badge-foreground: var(--color-white);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
+  --foreground: var(--bip-text-on-light);
+  --card: var(--bip-white);
+  --card-foreground: var(--bip-text-on-light);
+  --popover: var(--bip-white);
+  --popover-foreground: var(--bip-text-on-light);
+  --primary: var(--bip-orange);
+  --primary-foreground: var(--bip-text-on-light);
+  --collection-filter-active: var(--bip-orange);
+  --collection-filter-badge: var(--bip-orange);
+  --collection-filter-badge-foreground: var(--bip-text-on-light);
+  --secondary: var(--bip-grey-light);
+  --secondary-foreground: var(--bip-text-on-light);
+  --muted: var(--bip-grey-light);
   --muted-highlight: var(--muted);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --muted-foreground: var(--bip-muted-on-light);
+  --accent: var(--bip-grey-light);
+  --accent-foreground: var(--bip-text-on-light);
+  --destructive: var(--bip-chart-deep-red);
+  --destructive-foreground: var(--bip-text-on-dark);
+  --border: var(--bip-grey);
+  --input: var(--bip-grey);
+  --ring: var(--bip-orange);
   --focus-ring-stroke-width: 1px;
   --focus-ring-halo-width: 3px;
   --focus-ring-halo: color-mix(in srgb, var(--ring) 20%, transparent);
   --focus-ring-shadow: 0 0 0 var(--focus-ring-halo-width) var(--focus-ring-halo);
-  --scrollbar-thumb: oklch(0.7 0 0);
-  --scrollbar-thumb-hover: oklch(0.6 0 0);
+  --scrollbar-thumb: var(--bip-grey);
+  --scrollbar-thumb-hover: var(--bip-mid-blue-grey);
   --scrollbar-size: 8px;
   --scrollbar-radius: 999px;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --primary-sidebar-background: color-mix(in srgb, var(--border) 50%, var(--background));
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.88 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Chart series in brand order: teal, steel blue, sky blue, teal light, warm grey. */
+  --chart-1: var(--bip-chart-teal);
+  --chart-2: var(--bip-chart-steel-blue);
+  --chart-3: var(--bip-chart-sky-blue);
+  --chart-4: var(--bip-chart-teal-light);
+  --chart-5: var(--bip-chart-warm-grey);
+  --chart-negative: var(--bip-chart-deep-red);
+  /* The navigation sidebar is an intentionally dark surface in both themes
+     (it carries the `dark` class); these values serve any light sidebar use. */
+  --sidebar: var(--bip-dark);
+  --primary-sidebar-background: var(--bip-dark);
+  --sidebar-foreground: var(--bip-text-on-dark);
+  --sidebar-primary: var(--bip-orange);
+  --sidebar-primary-foreground: var(--bip-text-on-light);
+  --sidebar-accent: color-mix(in srgb, var(--bip-text-on-dark) 10%, var(--bip-dark));
+  --sidebar-accent-foreground: var(--bip-text-on-dark);
+  --sidebar-border: color-mix(in srgb, var(--bip-text-on-dark) 15%, transparent);
+  --sidebar-ring: var(--bip-orange);
   --chip-match-title-bg: oklch(0.97 0.02 265);
   --chip-match-title-fg: oklch(0.4 0.13 265);
   --chip-match-title-border: oklch(0.85 0.05 265);
@@ -679,8 +692,9 @@
 }
 
 .dark {
-  --background: oklch(0.205 0 0);
-  --foreground: oklch(0.985 0 0);
+  /* Dark Blue-Grey is the BIP dark surface; light text is always #F7F9F4. */
+  --background: var(--bip-dark);
+  --foreground: var(--bip-text-on-dark);
   --artifact-shadow-sheet: drop-shadow(0 3.406px 10px rgba(26, 26, 26, 0.18));
   --artifact-shadow-print: 0 3.406px 20px rgba(26, 26, 26, 0.18);
   --artifact-tile-hover: #202020;
@@ -689,47 +703,48 @@
   --artifact-row: #262626;
   --artifact-row-hover: #2c2c2c;
   --side-panel-bg: var(--background);
-  --side-panel-fg: oklch(0.985 0 0);
+  --side-panel-fg: var(--bip-text-on-dark);
   --streamlined-task-detail-bg: var(--background);
   --side-panel-streamlined-tab-hover-bg: var(--side-panel-tab-hover-bg);
   --side-panel-streamlined-tab-active-bg: color-mix(in oklab, color-mix(in oklab, var(--accent) 92%, var(--background)) 97%, var(--foreground) 3%);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --collection-filter-active: var(--color-blue-400);
-  --bubble-agent: oklch(0.185 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-highlight: #333333; /* Paper: --dark-color-muted-highlight. */
-  --background-alt: oklch(0.145 0 0); /* Paper: --dark-color-background-alt. */
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.637 0.237 25.331); /* Gallery feedback round 1: user preferred master's original dark destructive red over the preset's softer 0.704 0.191 22.216. */
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --scrollbar-thumb: oklch(0.4 0 0);
-  --scrollbar-thumb-hover: oklch(0.5 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --primary-sidebar-background: var(--muted);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.32 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --card: color-mix(in srgb, var(--bip-text-on-dark) 3%, var(--bip-dark));
+  --card-foreground: var(--bip-text-on-dark);
+  --popover: color-mix(in srgb, var(--bip-text-on-dark) 5%, var(--bip-dark));
+  --popover-foreground: var(--bip-text-on-dark);
+  --primary: var(--bip-orange);
+  --primary-foreground: var(--bip-text-on-light);
+  --collection-filter-active: var(--bip-orange);
+  --bubble-agent: color-mix(in srgb, var(--bip-dark) 85%, black);
+  --secondary: color-mix(in srgb, var(--bip-text-on-dark) 9%, var(--bip-dark));
+  --secondary-foreground: var(--bip-text-on-dark);
+  --muted: color-mix(in srgb, var(--bip-text-on-dark) 9%, var(--bip-dark));
+  --muted-highlight: color-mix(in srgb, var(--bip-text-on-dark) 14%, var(--bip-dark));
+  --background-alt: color-mix(in srgb, var(--bip-dark) 80%, black);
+  /* Mid Blue-Grey is the BIP muted label color on dark surfaces. */
+  --muted-foreground: var(--bip-mid-blue-grey);
+  --accent: color-mix(in srgb, var(--bip-text-on-dark) 10%, var(--bip-dark));
+  --accent-foreground: var(--bip-text-on-dark);
+  --destructive: var(--bip-chart-deep-red);
+  --destructive-foreground: var(--bip-text-on-dark);
+  --border: color-mix(in srgb, var(--bip-mid-blue-grey) 30%, transparent);
+  --input: color-mix(in srgb, var(--bip-mid-blue-grey) 40%, transparent);
+  --ring: var(--bip-orange);
+  --scrollbar-thumb: color-mix(in srgb, var(--bip-mid-blue-grey) 50%, var(--bip-dark));
+  --scrollbar-thumb-hover: var(--bip-mid-blue-grey);
+  --chart-1: var(--bip-chart-teal);
+  --chart-2: var(--bip-chart-steel-blue);
+  --chart-3: var(--bip-chart-sky-blue);
+  --chart-4: var(--bip-chart-teal-light);
+  --chart-5: var(--bip-chart-warm-grey);
+  --sidebar: var(--bip-dark);
+  --primary-sidebar-background: var(--bip-dark);
+  --sidebar-foreground: var(--bip-text-on-dark);
+  --sidebar-primary: var(--bip-orange);
+  --sidebar-primary-foreground: var(--bip-text-on-light);
+  --sidebar-accent: color-mix(in srgb, var(--bip-text-on-dark) 10%, var(--bip-dark));
+  --sidebar-accent-foreground: var(--bip-text-on-dark);
+  --sidebar-border: color-mix(in srgb, var(--bip-text-on-dark) 15%, transparent);
+  --sidebar-ring: var(--bip-orange);
   --chip-match-title-bg: oklch(0.27 0.04 265 / 0.5);
   --chip-match-title-fg: oklch(0.78 0.10 265);
   --chip-match-title-border: oklch(0.4 0.06 265);
@@ -852,6 +867,10 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+  /* BIP Capital: page titles set in Chronicle (Georgia fallback). */
+  h1 {
+    font-family: var(--font-heading);
   }
   /* Prevent double-tap-to-zoom on interactive elements for mobile */
   a,
@@ -1125,16 +1144,16 @@ html:has(.paperclip-app-shell[data-keyboard-open="true"] [data-classic-task-shel
 }
 
 .dark *::-webkit-scrollbar-track {
-  background: oklch(0.205 0 0);
+  background: var(--background);
 }
 
 .dark *::-webkit-scrollbar-thumb {
-  background: oklch(0.4 0 0);
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 
 .dark *::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.5 0 0);
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* Auto-hide scrollbar: thin, stable gutter with the thumb visible only on hover */
@@ -1563,6 +1582,15 @@ html:has(.paperclip-app-shell[data-keyboard-open="true"] [data-classic-task-shel
 }
 /* Sidebar actions cover the trailing live label without moving row content,
    fading into the row surface like the task-detail tab close control. */
+/* BIP Capital: the navigation sidebar is an intentionally dark surface in
+   both themes. The panel carries the `dark` class, so tokens and `dark:`
+   variants inside it resolve to the dark palette. */
+.sidebar-shell-panel.dark,
+[data-mobile-drawer="true"].dark {
+  background-color: var(--background);
+  color: var(--foreground);
+  color-scheme: dark;
+}
 .primary-sidebar-surface {
   --sidebar-action-rest-surface: var(--primary-sidebar-background);
   background-color: var(--sidebar-action-rest-surface);

@@ -242,7 +242,7 @@ export function createGitHubHarness(h: ChatChannelHarness) {
           JSON.stringify({
             id: appRegistrationId,
             slug: `maya-${fixture.companyId.slice(0, 8)}`,
-            name: "Maya Paperclip",
+            name: "Maya BIP Capital",
             owner: { login: "paperclipai" },
             permissions: appPermissions,
             events: appEvents,

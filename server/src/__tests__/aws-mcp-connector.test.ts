@@ -279,7 +279,7 @@ describe("AWS connector with minted credentials", () => {
     expect(requests.filter((request) => request.method === "initialize").length).toBe(initializesBefore + 2);
   });
 
-  it("role: proves the connection with a Paperclip-signed token and reports AWS refusals plainly", async () => {
+  it("role: proves the connection with a BIP Capital-signed token and reports AWS refusals plainly", async () => {
     await instanceSettingsService(db).updateExperimental({ enableAwsConnector: true });
     const { org } = await company();
     const { service, aws, requests, rejected } = harness();

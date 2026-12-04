@@ -335,7 +335,7 @@ describe("auth routes", () => {
     });
   });
 
-  it("accepts Paperclip asset paths for avatars", async () => {
+  it("accepts BIP Capital asset paths for avatars", async () => {
     const app = await createApp(
       {
         type: "board",

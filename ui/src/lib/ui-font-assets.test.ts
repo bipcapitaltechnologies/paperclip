@@ -7,7 +7,7 @@ const uiRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..
 const fontDir = path.join(uiRoot, "public", "fonts");
 const cssPath = path.join(uiRoot, "src", "index.css");
 
-const fontFiles = ["InterVariable.woff2", "InterVariable-Italic.woff2", "PaperMono-Variable.woff2"];
+const fontFiles = ["PaperMono-Variable.woff2"];
 
 describe("bundled UI font assets", () => {
   it("ships the variable font files used by the CSS", () => {
@@ -21,16 +21,14 @@ describe("bundled UI font assets", () => {
       expect(css).toContain(`url("/fonts/${fileName}")`);
     }
 
-    expect(css).toContain('--font-sans: "InterVariable"');
+    expect(css).toContain('--font-sans: "Helvetica Neue"');
   });
 
-  it("includes redistribution notice text for the bundled Inter files", () => {
+  it("includes redistribution notice text for the bundled Paper Mono file", () => {
     const notice = readFileSync(path.join(fontDir, "NOTICE.md"), "utf8");
 
-    expect(notice).toContain("Inter");
-    expect(notice).toContain("v4.1");
+    expect(notice).toContain("Paper Mono");
     expect(notice).toContain("SIL Open Font License 1.1");
-    expect(notice).toContain("InterVariable.woff2");
-    expect(notice).toContain("InterVariable-Italic.woff2");
+    expect(notice).toContain("PaperMono-Variable.woff2");
   });
 });

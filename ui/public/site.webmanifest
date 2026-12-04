@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "Paperclip",
-  "short_name": "Paperclip",
-  "description": "AI-powered project management and agent coordination platform",
+  "name": "BIP Capital",
+  "short_name": "BIP Capital",
+  "description": "BIP Capital agent operations workspace",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "theme_color": "#18181b",
-  "background_color": "#18181b",
+  "theme_color": "#1C252C",
+  "background_color": "#FFFFFF",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

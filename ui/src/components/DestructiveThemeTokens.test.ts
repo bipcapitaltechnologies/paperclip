@@ -42,8 +42,25 @@ function relativeLuminance(value: string): number {
   return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
 }
 
+// Tokens may reference theme-independent primitives (`var(--bip-*)`) from :root.
+function resolveColor(value: string): string {
+  const reference = value.match(/^var\(--([\w-]+)\)$/);
+  return reference ? resolveColor(token(cssBlock(":root"), reference[1])) : value;
+}
+
+function hexLuminance(value: string): number {
+  const channels = value.slice(1).match(/../g)!.map((pair) => Number.parseInt(pair, 16) / 255);
+  const [r, g, b] = channels.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function luminance(value: string): number {
+  const color = resolveColor(value);
+  return /^#[0-9a-f]{6}$/i.test(color) ? hexLuminance(color) : relativeLuminance(color);
+}
+
 function contrastRatio(first: string, second: string): number {
-  const [lighter, darker] = [relativeLuminance(first), relativeLuminance(second)].sort((x, y) => y - x);
+  const [lighter, darker] = [luminance(first), luminance(second)].sort((x, y) => y - x);
   return (lighter + 0.05) / (darker + 0.05);
 }
 

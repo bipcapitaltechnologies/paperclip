@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { McpIcon } from "./McpIcon";
+import { BRAND } from "../../lib/brand";
 
 /** Lucide icons and hand-rolled SVGs (the MCP logo) share this shape. */
 export type ToolIcon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -152,7 +153,8 @@ export function humanizeToolName(name: string | undefined | null): string {
   const raw = (name ?? "").trim();
   if (isGenericToolName(raw)) return "Unnamed tool";
   const mcp = mcpToolIdentity(raw);
-  return sentenceCase(identifierWords(mcp?.name ?? raw));
+  // Internal tool identifiers keep the upstream `paperclip` prefix; show the product name.
+  return sentenceCase(identifierWords(mcp?.name ?? raw)).replace(/^paperclip\b/i, BRAND.name);
 }
 
 /** Humanized MCP tool segment for both mcp__server__tool and mcp.server.tool. */
@@ -254,7 +256,7 @@ const EXACT_ACTIONS: Record<string, ExactAction> = {
   decide_approval: { action: "update", running: "Deciding an approval", completed: "Decided an approval" },
   comment_on_approval: { action: "post", running: "Commenting on an approval", completed: "Commented on an approval" },
   schedule_wake: { action: "create", running: "Scheduling a wake-up", completed: "Scheduled a wake-up", family: "wait" },
-  generic_api_request: { action: "request", running: "Calling the Paperclip API", completed: "Called the Paperclip API" },
+  generic_api_request: { action: "request", running: "Calling the BIP Capital API", completed: "Called the BIP Capital API" },
 };
 
 const ACTION_PREFIXES: Record<Action, readonly string[]> = {
@@ -379,7 +381,7 @@ function defaultSummaryGroup(action: Action): ToolSummaryGroup {
 }
 
 function paperclipSummaryGroup(action: Action): ToolSummaryGroup {
-  if (action === "read" || action === "list") return group("paperclip_read", "Paperclip read", "Paperclip reads");
+  if (action === "read" || action === "list") return group("paperclip_read", "BIP Capital read", "BIP Capital reads");
   return group("task_operation", "task operation", "task operations");
 }
 
@@ -425,7 +427,7 @@ export function toolActivityPresentation(input: ToolActivityPresentationInput): 
   const semanticFamily = exact?.family ?? actionFamily(action);
   const family = transport === "mcp" ? "mcp" : semanticFamily;
   const sourceLabel = namespace
-    ? humanizeToolName(namespace)
+    ? namespace.toLowerCase() === "paperclip" ? BRAND.name : humanizeToolName(namespace)
     : transport === "mcp"
       ? "MCP"
       : undefined;

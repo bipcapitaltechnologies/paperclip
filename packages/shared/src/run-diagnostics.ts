@@ -28,10 +28,10 @@ const GIT_STORAGE_BUDGET_RE =
   /paperclip_git_storage_limit:[^\n]*stopped at its storage budget/i;
 const GIT_STORAGE_GUARD_UNAVAILABLE_RE =
   /paperclip_git_storage_limit:[^\n]*(?:unavailable or misconfigured|cannot verify available sandbox storage)|\b(?:reason=git_storage_guard_unavailable|git=storage_guard_unavailable)\b/i;
-const GITHUB_CAPABILITY_MISSING_RE = /Paperclip:\s*GitHub\s+capability_missing\b/i;
-const GITHUB_CAPABILITY_REJECTED_RE = /Paperclip:\s*GitHub\s+capability_rejected\b/i;
+const GITHUB_CAPABILITY_MISSING_RE = /(?:Paperclip|BIP Capital):\s*GitHub\s+capability_missing\b/i;
+const GITHUB_CAPABILITY_REJECTED_RE = /(?:Paperclip|BIP Capital):\s*GitHub\s+capability_rejected\b/i;
 const GITHUB_BROKER_UNAVAILABLE_RE =
-  /Paperclip:\s*GitHub\s+(?:broker_response_unavailable\b|credential service is not reachable)/i;
+  /(?:Paperclip|BIP Capital):\s*GitHub\s+(?:broker_response_unavailable\b|credential service is not reachable)/i;
 const SANDBOX_DISK_FULL_RE =
   /\bremote_workspace_sandbox_disk_full\b|sandbox[^\n]*(?:\bENOSPC\b|\bEDQUOT\b|No space left on device|Disk quota exceeded)/i;
 

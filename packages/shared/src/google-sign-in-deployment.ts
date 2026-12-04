@@ -12,4 +12,4 @@ export function appDefinitionForDeployment(app: AppDefinition, deployment: { clo
 }
 
 export const GOOGLE_SIGN_IN_CLOUD_ONLY_MESSAGE =
-  "Connecting Google through Paperclip works only on Paperclip Cloud. On your own Paperclip server, connect Google with your own Google OAuth client.";
+  "Connecting Google through BIP Capital works only on BIP Capital Cloud. On your own BIP Capital server, connect Google with your own Google OAuth client.";

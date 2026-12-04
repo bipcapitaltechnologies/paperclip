@@ -7,7 +7,7 @@ import { bulkAgentDisabledReason, mapBulkAgents, sameBinding } from "./bulk-agen
 it("withholds Cloud bulk model edits for unsupported saved native profiles", () => {
   const agent = { adapterType: "paperclip_runner", adapterConfig: { provider: "acpx", acpxAgent: "antigravity" }, runtimeConfig: {}, status: "idle" } as unknown as Agent;
   expect(bulkAgentDisabledReason(agent)).toBeUndefined();
-  expect(bulkAgentDisabledReason(agent, true, createCloudHarnessPolicy(sampleHarnesses))).toContain("not available on Paperclip Cloud");
+  expect(bulkAgentDisabledReason(agent, true, createCloudHarnessPolicy(sampleHarnesses))).toContain("not available on BIP Capital Cloud");
   expect(bulkAgentDisabledReason({ ...agent, adapterConfig: { provider: "acpx", acpxAgent: "copilot" } }, true, createCloudHarnessPolicy(sampleHarnesses))).toBeUndefined();
 });
 

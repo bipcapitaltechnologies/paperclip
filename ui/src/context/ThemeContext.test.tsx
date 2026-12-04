@@ -79,9 +79,67 @@ describe("ThemeContext", () => {
     document.body.innerHTML = "";
   });
 
-  it("follows OS prefers-color-scheme changes while no explicit choice has been made", () => {
-    document.documentElement.classList.add("dark");
+  it("defaults to the light theme and ignores OS dark-mode changes without persisting", () => {
     const mql = installMatchMedia(true);
+
+    const root = createRoot(container);
+    act(() => {
+      root.render(
+        <ThemeProvider>
+          <Probe />
+        </ThemeProvider>,
+      );
+    });
+
+    expect(observedTheme).toBe("light");
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(mql.listenerCount()).toBe(0);
+
+    act(() => {
+      mql.dispatch(true);
+    });
+    expect(observedTheme).toBe("light");
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
+
+    act(() => {
+      root.unmount();
+    });
+  });
+
+  it("persists an explicit choice and toggles between themes", () => {
+    installMatchMedia(false);
+
+    const root = createRoot(container);
+    act(() => {
+      root.render(
+        <ThemeProvider>
+          <Probe />
+        </ThemeProvider>,
+      );
+    });
+
+    act(() => {
+      setTheme?.("dark");
+    });
+    expect(observedTheme).toBe("dark");
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+
+    act(() => {
+      toggleTheme?.();
+    });
+    expect(observedTheme).toBe("light");
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+
+    act(() => {
+      root.unmount();
+    });
+  });
+
+  it("keeps the dark theme when the document starts dark from a stored choice", () => {
+    window.localStorage.setItem(THEME_STORAGE_KEY, "dark");
+    document.documentElement.classList.add("dark");
 
     const root = createRoot(container);
     act(() => {
@@ -94,83 +152,6 @@ describe("ThemeContext", () => {
 
     expect(observedTheme).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(mql.listenerCount()).toBe(1);
-
-    act(() => {
-      mql.dispatch(false);
-    });
-    expect(observedTheme).toBe("light");
-    expect(document.documentElement.classList.contains("dark")).toBe(false);
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
-
-    act(() => {
-      mql.dispatch(true);
-    });
-    expect(observedTheme).toBe("dark");
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
-
-    act(() => {
-      root.unmount();
-    });
-  });
-
-  it("stops listening to OS changes after the user makes an explicit choice", () => {
-    document.documentElement.classList.add("dark");
-    const mql = installMatchMedia(true);
-
-    const root = createRoot(container);
-    act(() => {
-      root.render(
-        <ThemeProvider>
-          <Probe />
-        </ThemeProvider>,
-      );
-    });
-
-    expect(mql.listenerCount()).toBe(1);
-
-    act(() => {
-      setTheme?.("light");
-    });
-    expect(observedTheme).toBe("light");
-    expect(mql.listenerCount()).toBe(0);
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
-
-    act(() => {
-      mql.dispatch(true);
-    });
-    expect(observedTheme).toBe("light");
-
-    act(() => {
-      toggleTheme?.();
-    });
-    expect(observedTheme).toBe("dark");
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
-
-    act(() => {
-      root.unmount();
-    });
-  });
-
-  it("does not attach the OS listener when a stored choice already exists", () => {
-    window.localStorage.setItem(THEME_STORAGE_KEY, "light");
-    const mql = installMatchMedia(true);
-
-    const root = createRoot(container);
-    act(() => {
-      root.render(
-        <ThemeProvider>
-          <Probe />
-        </ThemeProvider>,
-      );
-    });
-
-    expect(mql.listenerCount()).toBe(0);
-
-    act(() => {
-      mql.dispatch(true);
-    });
-    expect(observedTheme).not.toBe("dark");
 
     act(() => {
       root.unmount();

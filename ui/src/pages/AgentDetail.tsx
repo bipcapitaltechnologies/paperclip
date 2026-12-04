@@ -80,7 +80,7 @@ import { AuditFeed } from "./audit/AuditFeed";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
-  Paperclip,
+  ListTodo,
   CheckCircle2,
   XCircle,
   Clock,
@@ -903,7 +903,7 @@ export function AgentDetail() {
           companyId={resolvedCompanyId}
           assignLabel="New task"
           size="default"
-          assignIcon={Paperclip}
+          assignIcon={ListTodo}
           showChat
           showStatus={false}
           workActionsInMenu
@@ -992,7 +992,7 @@ export function AgentDetail() {
             </Button>
           }
         >
-          Ships with Paperclip and powers <strong>{builtInFeatureLabel}</strong>. Configure it like
+          Ships with BIP Capital and powers <strong>{builtInFeatureLabel}</strong>. Configure it like
           any agent — model, instructions, budget. It can be paused but not deleted; pausing it
           pauses {builtInFeatureLabel}.
         </InlineBanner>
@@ -1511,7 +1511,7 @@ export function AgentOverview({
                     className="flex w-full items-center gap-3 px-4 py-4 text-left text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     onClick={() => openNewIssue({ title, assigneeAgentId: agent.id })}
                   >
-                    <Paperclip className="size-4 shrink-0" aria-hidden />
+                    <ListTodo className="size-4 shrink-0" aria-hidden />
                     <span className="min-w-0 flex-1">{title}</span>
                     <ChevronRight className="size-4 shrink-0" aria-hidden />
                   </button>
@@ -3197,7 +3197,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
           break-glass handlers as the task detail page. */}
       <RunWorkspaceRecoverySurface run={run} />
       <AiConnectionPoolRunDetails context={run.contextSnapshot} />
-      {grokWork && <p className="text-sm text-muted-foreground">Runs in Grok Bot. Usage not reported. Stopping this session revokes Paperclip authority; remote execution may continue. Open the Grok Bot desktop app to inspect it. This view contains Paperclip-reported activity.</p>}
+      {grokWork && <p className="text-sm text-muted-foreground">Runs in Grok Bot. Usage not reported. Stopping this session revokes BIP Capital authority; remote execution may continue. Open the Grok Bot desktop app to inspect it. This view contains BIP Capital-reported activity.</p>}
       {/* Run summary card */}
       <div className="border border-border rounded-lg overflow-hidden">
         <div className="flex flex-col sm:flex-row">
@@ -3650,7 +3650,7 @@ export function KeysTab({ agentId, companyId }: { agentId: string; companyId?: s
           Create API Key
         </h3>
         <p className="text-xs text-muted-foreground">
-          API keys allow this agent to authenticate calls to the Paperclip server.
+          API keys allow this agent to authenticate calls to the BIP Capital server.
         </p>
         <div className="flex items-center gap-2">
           <Input
