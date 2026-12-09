@@ -1,0 +1,17 @@
+
+> paperclip@ dev C:\GitHub\paperclip
+> pnpm --filter @paperclipai/server exec tsx ../scripts/dev-runner.ts watch
+
+[paperclip] dev mode: local_trusted (default)
+(node:16268) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Error: Embedded PostgreSQL support requires dependency `embedded-postgres`. Reinstall dependencies and try again.
+    at loadEmbeddedPostgresCtor (C:\GitHub\paperclip\packages\db\src\migration-runtime.ts:85:11)
+    at async ensureEmbeddedPostgresConnection (C:\GitHub\paperclip\packages\db\src\migration-runtime.ts:95:28)
+    at async main (C:\GitHub\paperclip\packages\db\src\migration-status.ts:19:22)
+undefined
+C:\GitHub\paperclip\server:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "tsx" not found
+
+Did you mean "pnpm exec tsc"?
+ ELIFECYCLE  Command failed with exit code 1.

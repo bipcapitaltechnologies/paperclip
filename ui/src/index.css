@@ -154,7 +154,8 @@
 }
 
 @theme inline {
-  --font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* BIP Capital brand type: Helvetica Neue body, Chronicle Disp Comp headings (Georgia fallback). */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -197,7 +198,7 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --font-heading: var(--font-sans);
+  --font-heading: "Chronicle Disp Comp", Georgia, serif;
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
@@ -852,6 +853,10 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+  h1,
+  h2 {
+    @apply font-heading;
   }
   /* Prevent double-tap-to-zoom on interactive elements for mobile */
   a,
@@ -5970,3 +5975,89 @@ html:has(.design-proposal-theme) .agent-markdown-name-field [data-slot="input"],
 }
 .routine-table { min-width: max-content; }
 .routine-table-grid { display: grid; align-items: center; gap: calc(var(--spacing) * 3); }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   BIP Capital brand theme (see bip-capital-brand-reference 2.md).
+   Overrides the base semantic tokens defined in :root / .dark above; status,
+   agent, and folder hues are intentionally left untouched so state stays
+   legible. Chart tokens use the chart-only palette in its documented order.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  --bip-dark: #1C252C;
+  --bip-orange: #F05D3C;
+  --bip-yellow: #FFC744;
+  --bip-grey: #C1C4C7;
+  --bip-mid-blue-grey: #7B99B0;
+  --bip-orange-light: #FFBFB0;
+  --bip-yellow-light: #F9E4B4;
+  --bip-grey-light: #E9F0F7;
+  --bip-text-light: #F7F9F4;
+  --bip-text-dark: #000000;
+  --bip-text-muted: #888888;
+
+  --background: #FFFFFF;
+  --foreground: var(--bip-text-dark);
+  --card: #FFFFFF;
+  --card-foreground: var(--bip-text-dark);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--bip-text-dark);
+  --primary: var(--bip-orange);
+  --primary-foreground: var(--bip-text-dark);
+  --secondary: var(--bip-grey-light);
+  --secondary-foreground: var(--bip-text-dark);
+  --muted: var(--bip-grey-light);
+  --muted-foreground: var(--bip-text-muted);
+  --accent: var(--bip-grey-light);
+  --accent-foreground: var(--bip-text-dark);
+  --border: var(--bip-grey);
+  --input: var(--bip-grey);
+  --ring: var(--bip-orange);
+  --collection-filter-active: var(--bip-orange);
+  --collection-filter-badge: var(--bip-orange);
+  --collection-filter-badge-foreground: var(--bip-text-dark);
+  --chart-1: #3D7C6D;
+  --chart-2: #395871;
+  --chart-3: #7FADCE;
+  --chart-4: #B8D9D1;
+  --chart-5: #7E858A;
+  --sidebar: var(--bip-grey-light);
+  --sidebar-foreground: var(--bip-text-dark);
+  --sidebar-primary: var(--bip-orange);
+  --sidebar-primary-foreground: var(--bip-text-dark);
+  --sidebar-accent: var(--bip-grey);
+  --sidebar-accent-foreground: var(--bip-text-dark);
+  --sidebar-border: var(--bip-grey);
+  --sidebar-ring: var(--bip-orange);
+}
+
+.dark {
+  --background: var(--bip-dark);
+  --background-alt: color-mix(in oklab, var(--bip-dark) 85%, black);
+  --foreground: var(--bip-text-light);
+  --card: var(--bip-dark);
+  --card-foreground: var(--bip-text-light);
+  --popover: var(--bip-dark);
+  --popover-foreground: var(--bip-text-light);
+  --side-panel-fg: var(--bip-text-light);
+  --primary: var(--bip-orange);
+  --primary-foreground: var(--bip-text-dark);
+  --secondary: color-mix(in oklab, var(--bip-mid-blue-grey) 18%, var(--bip-dark));
+  --secondary-foreground: var(--bip-text-light);
+  --muted: color-mix(in oklab, var(--bip-mid-blue-grey) 18%, var(--bip-dark));
+  --muted-highlight: color-mix(in oklab, var(--bip-mid-blue-grey) 28%, var(--bip-dark));
+  --muted-foreground: var(--bip-mid-blue-grey);
+  --accent: color-mix(in oklab, var(--bip-mid-blue-grey) 18%, var(--bip-dark));
+  --accent-foreground: var(--bip-text-light);
+  --border: color-mix(in oklab, var(--bip-text-light) 15%, transparent);
+  --input: color-mix(in oklab, var(--bip-text-light) 20%, transparent);
+  --ring: var(--bip-orange);
+  --collection-filter-active: var(--bip-orange);
+  --sidebar: var(--bip-dark);
+  --sidebar-foreground: var(--bip-text-light);
+  --sidebar-primary: var(--bip-orange);
+  --sidebar-primary-foreground: var(--bip-text-dark);
+  --sidebar-accent: color-mix(in oklab, var(--bip-mid-blue-grey) 28%, var(--bip-dark));
+  --sidebar-accent-foreground: var(--bip-text-light);
+  --sidebar-border: color-mix(in oklab, var(--bip-text-light) 15%, transparent);
+  --sidebar-ring: var(--bip-orange);
+}

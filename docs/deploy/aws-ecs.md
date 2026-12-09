@@ -8,6 +8,7 @@ Deploy Paperclip to AWS with ECS Fargate (compute), RDS Postgres 17 (database), 
 ## Prerequisites
 
 - AWS CLI v2 configured with a profile that has admin-level permissions
+- The [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html) for the AWS CLI (used by ECS Exec to create the first admin)
 - Docker installed locally (for building and pushing the image)
 - A registered domain with DNS you control (for the TLS certificate)
 - The Paperclip repo cloned locally
@@ -41,8 +42,8 @@ aws ecr get-login-password --region $AWS_REGION \
   | docker login --username AWS --password-stdin \
     $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
 
-# Build
-docker build -t paperclip-server .
+# Build for Fargate's default x86_64 platform (required when building on Apple Silicon or other arm64 hosts)
+docker build --platform linux/amd64 -t paperclip-server .
 
 # Tag and push
 docker tag paperclip-server:latest \
@@ -163,8 +164,10 @@ RDS_ENDPOINT=$(aws rds describe-db-instances \
   --db-instance-identifier paperclip-db \
   --query 'DBInstances[0].Endpoint.Address' --output text)
 
-DATABASE_URL="postgresql://paperclip:${DB_PASSWORD}@${RDS_ENDPOINT}:5432/paperclip"
+DATABASE_URL="postgresql://paperclip:${DB_PASSWORD}@${RDS_ENDPOINT}:5432/paperclip?sslmode=require"
 ```
+
+> **Note:** RDS for PostgreSQL 15 and later sets `rds.force_ssl=1` in the default parameter group and rejects unencrypted connections. Paperclip's Postgres client only uses TLS when the connection string asks for it, so keep `sslmode=require` on the URL. It encrypts the connection without verifying the RDS certificate against the Amazon RDS CA bundle.
 
 ## 5. Create EFS Filesystem
 
@@ -255,6 +258,24 @@ aws iam create-role \
       "Effect": "Allow",
       "Principal": {"Service": "ecs-tasks.amazonaws.com"},
       "Action": "sts:AssumeRole"
+    }]
+  }'
+
+# Allow ECS Exec into the task (needed to create the first admin)
+aws iam put-role-policy \
+  --role-name paperclip-ecs-task \
+  --policy-name EcsExec \
+  --policy-document '{
+    "Version": "2012-10-17",
+    "Statement": [{
+      "Effect": "Allow",
+      "Action": [
+        "ssmmessages:CreateControlChannel",
+        "ssmmessages:CreateDataChannel",
+        "ssmmessages:OpenControlChannel",
+        "ssmmessages:OpenDataChannel"
+      ],
+      "Resource": "*"
     }]
   }'
 ```
@@ -360,6 +381,7 @@ aws ecs create-service \
   --task-definition paperclip-server \
   --desired-count 1 \
   --launch-type FARGATE \
+  --enable-execute-command \
   --deployment-configuration '{
     "deploymentCircuitBreaker": {"enable": true, "rollback": true},
     "maximumPercent": 200,
@@ -408,9 +430,30 @@ curl -sf https://$PAPERCLIP_DOMAIN/api/health
 - Logs show `plugin job coordinator started` and `plugin-loader: loadAll complete`
 - `/api/health` returns 200
 
+## Create the First Admin
+
+A fresh `authenticated/public` install starts with no instance admin, and signing up in the browser does not grant one: the browser claim is disabled for public deployments. Create a one-time first-admin invite from inside the running task with ECS Exec:
+
+```bash
+TASK_ARN=$(aws ecs list-tasks --cluster paperclip --service-name paperclip-server --query 'taskArns[0]' --output text)
+
+aws ecs execute-command \
+  --cluster paperclip \
+  --task $TASK_ARN \
+  --container paperclip-server \
+  --interactive \
+  --command "/bin/bash"
+
+# Inside the container shell:
+npx --yes paperclipai@latest auth bootstrap-ceo --data-dir "$PAPERCLIP_HOME" --base-url "$PAPERCLIP_PUBLIC_URL"
+exit
+```
+
+Open the printed invite URL, sign up or sign in, and accept the invite. That account becomes the instance admin. The invite is single-use.
+
 ## Post-Deploy Security Hardening
 
-After the first user has signed up (which grants admin role), lock down the instance:
+After the first admin exists, lock down the instance:
 
 ```bash
 # Disable public sign-up (prevents unauthorized users from creating accounts)
