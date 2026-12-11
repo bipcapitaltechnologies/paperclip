@@ -1,0 +1,1 @@
+{"name":"Claude Console Agent","adapterType":"paperclip_runner","adapterConfig":{"provider":"claude_managed","model":"claude-sonnet-5","managedProfileId":"claude-console","maxSessionListCostUsd":1,"managedAgentsRetentionAcknowledged":true}}
