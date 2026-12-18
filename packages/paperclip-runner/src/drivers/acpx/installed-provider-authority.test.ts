@@ -52,6 +52,41 @@ describe("installed provider authority", () => {
     expect(() => resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toThrow("package layout");
   });
 
+  // Docker and source builds keep the server's dependencies in the workspace's
+  // pnpm store (`/app/node_modules/.pnpm`), outside `/app/server`. The runnerd
+  // launch path already binds that workspace; the installed verifier must agree
+  // or every Claude/Codex setup test fails with "resolves outside the selected
+  // provider root".
+  async function workspaceFixture(options: { selfRooted?: boolean; workspaceName?: string } = {}) {
+    const workspace = await realpath(await mkdtemp(join(tmpdir(), "installed-acpx-workspace-")));
+    roots.push(workspace);
+    const server = join(workspace, "server");
+    const directory = join(server, "dist/vendor/paperclip-runner/drivers/acpx");
+    await mkdir(directory, { recursive: true });
+    await mkdir(join(workspace, "node_modules/.pnpm"), { recursive: true });
+    if (options.selfRooted) await mkdir(join(server, "node_modules/.pnpm"), { recursive: true });
+    await writeFile(join(directory, "installation-integrity.js"), "export {};\n");
+    await writeFile(join(server, "package.json"), JSON.stringify({ name: "@paperclipai/server" }));
+    await writeFile(join(workspace, "package.json"), JSON.stringify({ name: options.workspaceName ?? "paperclip", private: true }));
+    await writeFile(join(workspace, "pnpm-workspace.yaml"), "packages:\n  - server\n");
+    return { workspace, server, module: join(directory, "installation-integrity.js"), manifest: join(server, "package.json") };
+  }
+
+  it("binds a workspace-installed server to the workspace dependency root", async () => {
+    const f = await workspaceFixture();
+    expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.workspace, manifest: f.manifest });
+  });
+
+  it("keeps a self-rooted pnpm deployment on its own server root", async () => {
+    const f = await workspaceFixture({ selfRooted: true });
+    expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.server, manifest: f.manifest });
+  });
+
+  it("does not adopt an unrelated parent workspace", async () => {
+    const f = await workspaceFixture({ workspaceName: "someone-else" });
+    expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.server, manifest: f.manifest });
+  });
+
   it.each(["", " ".repeat(256 * 1024 + 1)])("rejects unbounded or empty owner metadata", async contents => {
     const f = await fixture();
     await writeFile(f.manifest, contents);

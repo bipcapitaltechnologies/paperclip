@@ -593,17 +593,26 @@ RUN set -eu; \
 # The install happens in its own isolated directory, not inside
 # `server`'s own workspace install. The self-hosted target above never
 # gains these packages this way. The directory sits under `/app`, not
-# `server/`, and `--ignore-workspace` below excludes it from the pnpm
-# workspace. From that directory, pnpm still finds the `packageManager`
-# pin in the repo's own `package.json` by walking up — the same pnpm
-# version the rest of the build uses.
+# `server/`, and it has its own `package.json`, so npm installs into it
+# and never touches the pnpm workspace.
 #
-# The install writes no lock file (`--no-lockfile`, the same flag the
-# `cloud-plugins` stage above uses). Two builds of the same commit can
-# therefore install different transitive versions of a named package.
-# Three facts make this an accepted trade-off:
+# The install uses npm, not pnpm, so the copied tree is a flat
+# `node_modules` with no `.pnpm` store. pnpm writes `node_modules/.pnpm`
+# for every linker, and the Paperclip runner reads
+# `server/node_modules/.pnpm` as proof of a self-rooted `pnpm deploy`.
+# With that directory present, the runner binds its ACPX provider root to
+# `server/`, while the server's ACP packages live in the workspace store
+# at `/app/node_modules/.pnpm`. Every Claude, Codex, and Grok agent then
+# fails verification with "resolves outside the selected provider root".
+# `--legacy-peer-deps` matches the workspace's `auto-install-peers=false`.
+#
+# The install writes no lock file (`--no-package-lock`, the equivalent
+# of the `--no-lockfile` flag the `cloud-plugins` stage above uses). Two
+# builds of the same commit can therefore install different transitive
+# versions of a named package. Three facts make this an accepted
+# trade-off:
 # - the `cloud-plugins` stage above already has the same property, with
-#   the same flag
+#   the equivalent flag
 # - the direct version of each named package comes from one exact,
 #   single-sourced place: the `peerDependencies` block of
 #   `server/package.json`
@@ -626,7 +635,8 @@ RUN set -eu; \
     specifiers="$specifiers ${name}@${version}"; \
   done; \
   test -n "$specifiers" || { echo "ERROR: CLOUD_BUNDLED_SERVER_DEPS names no package" >&2; exit 1; }; \
-  pnpm add --ignore-workspace --no-lockfile $specifiers; \
+  npm install --no-package-lock --no-audit --no-fund --legacy-peer-deps $specifiers; \
+  test ! -e node_modules/.pnpm || { echo "ERROR: the bundled server deps must not carry a pnpm store; the runner would treat server/ as self-rooted" >&2; exit 1; }; \
   find /app/.cloud-server-deps/node_modules -exec touch -h -d @0 {} +
 
 FROM production AS cloud

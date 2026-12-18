@@ -1,6 +1,27 @@
-import { closeSync, constants, fstatSync, lstatSync, openSync, readFileSync, realpathSync } from "node:fs";
-import { isAbsolute, join, resolve } from "node:path";
+import { closeSync, constants, existsSync, fstatSync, lstatSync, openSync, readFileSync, realpathSync } from "node:fs";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+/**
+ * Source and Docker builds install `server/` as a member of the Paperclip pnpm
+ * workspace, so its dependencies live in the workspace store
+ * (`<workspace>/node_modules/.pnpm`), outside the server directory. Return that
+ * workspace as the dependency root. Published npm bundles and self-rooted
+ * `pnpm deploy` layouts (a `.pnpm` store inside `server/node_modules`) keep
+ * their server authority and return undefined.
+ */
+export function paperclipWorkspaceDependencyRoot(serverRoot: string): string | undefined {
+  const workspaceRoot = dirname(serverRoot);
+  if (basename(serverRoot) !== "server" ||
+      existsSync(resolve(serverRoot, "node_modules/.pnpm")) ||
+      !existsSync(resolve(workspaceRoot, "node_modules/.pnpm")) ||
+      !existsSync(resolve(workspaceRoot, "pnpm-workspace.yaml")) ||
+      !existsSync(resolve(workspaceRoot, "package.json"))) return undefined;
+  const workspace = JSON.parse(readFileSync(resolve(workspaceRoot, "package.json"), "utf8"));
+  const server = JSON.parse(readFileSync(resolve(serverRoot, "package.json"), "utf8"));
+  return workspace?.name === "paperclip" && workspace.private === true && server?.name === "@paperclipai/server"
+    ? workspaceRoot : undefined;
+}
 
 export function resolveInstalledProviderAuthority(moduleUrl: string): { root: string; manifest: string } | undefined {
   const url = new URL(moduleUrl);
@@ -47,5 +68,7 @@ export function resolveInstalledProviderAuthority(moduleUrl: string): { root: st
   } finally {
     closeSync(fd);
   }
-  return { root, manifest };
+  // Match the runnerd launch binding (acpxProviderPackageAuthority) so the
+  // setup check verifies the same dependency root the launch will use.
+  return { root: paperclipWorkspaceDependencyRoot(root) ?? root, manifest };
 }

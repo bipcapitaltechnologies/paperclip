@@ -129,6 +129,22 @@ describe("cloud image Sentry install", () => {
     );
   });
 
+  // The Paperclip runner treats `server/node_modules/.pnpm` as proof that the
+  // server is a self-rooted `pnpm deploy` and binds its ACPX provider root to
+  // `server/`. In the cloud image the server's ACP packages live in the
+  // workspace store at `/app/node_modules/.pnpm`, so a pnpm store copied in by
+  // this stage makes every Claude, Codex, and Grok agent fail verification with
+  // "resolves outside the selected provider root".
+  it("installs the bundled server deps without a pnpm store under server/node_modules", () => {
+    const start = dockerfile.search(/^FROM\s+\S+\s+AS\s+cloud-server-deps\b/m);
+    expect(start, "the Dockerfile must declare a cloud-server-deps stage").toBeGreaterThanOrEqual(0);
+    const rest = dockerfile.slice(start + 1);
+    const nextStage = rest.search(/^FROM\s/m);
+    const stage = nextStage >= 0 ? rest.slice(0, nextStage) : rest;
+    expect(stage, "pnpm writes node_modules/.pnpm even with node-linker=hoisted").not.toMatch(/\bpnpm\s+(?:add|install|i)\b/);
+    expect(stage).toMatch(/\bnpm install\b[^\n]*--no-package-lock/);
+  });
+
   it("reads the installed version from server/package.json instead of a second hardcoded copy", () => {
     // Matches a literal pin such as "@sentry/node@10.71.0", not a shell
     // variable interpolation such as "@sentry/node@${version}".
