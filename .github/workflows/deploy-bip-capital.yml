@@ -1,0 +1,121 @@
+# Deploys the bip-capital branch to the Vespi stack in infra/aws
+# (https://vespi.vespira.ai) on every push. Does the same thing as
+# infra/aws/deploy.sh: build the production image, push it to ECR as :latest
+# (plus the commit SHA), and force a new ECS deployment.
+#
+# One-time setup:
+#   1. In infra/aws, run `terraform apply` to create the GitHub deploy role.
+#   2. In GitHub (Settings -> Secrets and variables -> Actions -> Variables),
+#      set AWS_DEPLOY_ROLE_ARN to the `github_deploy_role_arn` output.
+name: Deploy bip-capital
+
+on:
+  push:
+    branches: [bip-capital]
+  workflow_dispatch:
+
+# Never run two rollouts at once, and never cancel one halfway through.
+concurrency:
+  group: deploy-bip-capital
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC token for the AWS role
+
+env:
+  AWS_REGION: us-east-2
+  ECR_REPOSITORY: paperclip-server
+  ECS_CLUSTER: paperclip
+  ECS_SERVICE: paperclip-server
+
+jobs:
+  deploy:
+    # Only the BIP fork deploys; the guard keeps this file inert anywhere else.
+    if: github.repository == 'bipcapitaltechnologies/paperclip'
+    # The stack runs ARM64 Fargate, so build natively on an ARM runner.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 75
+    # No `environment:` here: it would change the OIDC subject claim to
+    # `environment:<name>` and stop matching the role's trust policy.
+    steps:
+      - name: Check deploy configuration
+        env:
+          ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+        run: |
+          if [ -z "$ROLE_ARN" ]; then
+            echo "::error::Set the AWS_DEPLOY_ROLE_ARN repository variable (terraform output github_deploy_role_arn)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to ECR
+        id: ecr
+        run: |
+          account="$(aws sts get-caller-identity --query Account --output text)"
+          registry="$account.dkr.ecr.$AWS_REGION.amazonaws.com"
+          aws ecr get-login-password --region "$AWS_REGION" \
+            | docker login --username AWS --password-stdin "$registry"
+          echo "image=$registry/$ECR_REPOSITORY" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4
+
+      - name: Build and push image
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
+        with:
+          context: .
+          platforms: linux/arm64
+          target: production
+          build-args: |
+            PAPERCLIP_BUILD_COMMIT=${{ github.sha }}
+          tags: |
+            ${{ steps.ecr.outputs.image }}:latest
+            ${{ steps.ecr.outputs.image }}:${{ github.sha }}
+          push: true
+          provenance: false
+          cache-from: type=gha,scope=deploy-bip-capital
+          cache-to: type=gha,mode=max,scope=deploy-bip-capital
+
+      - name: Roll ECS service
+        id: rollout
+        run: |
+          deployment_id="$(aws ecs update-service \
+            --cluster "$ECS_CLUSTER" --service "$ECS_SERVICE" \
+            --force-new-deployment \
+            --query "service.deployments[?status=='PRIMARY'].id | [0]" --output text)"
+          echo "Started deployment $deployment_id"
+          echo "deployment_id=$deployment_id" >> "$GITHUB_OUTPUT"
+
+      # `aws ecs wait services-stable` also succeeds after the circuit breaker
+      # rolls back, so follow this deployment's own rolloutState instead.
+      - name: Wait for rollout
+        env:
+          DEPLOYMENT_ID: ${{ steps.rollout.outputs.deployment_id }}
+        run: |
+          deadline=$(( $(date +%s) + 45 * 60 ))
+          while :; do
+            state="$(aws ecs describe-services \
+              --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" \
+              --query "services[0].deployments[?id=='$DEPLOYMENT_ID'].rolloutState | [0]" --output text)"
+            echo "$(date -u +%H:%M:%S) rolloutState=$state"
+            case "$state" in
+              COMPLETED) echo "Deployed ${GITHUB_SHA}"; exit 0 ;;
+              FAILED|None)
+                echo "::error::Deployment $DEPLOYMENT_ID did not complete (state: $state); ECS rolled back to the previous version."
+                aws ecs describe-services --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE" \
+                  --query "services[0].events[:10].[createdAt,message]" --output text
+                exit 1 ;;
+            esac
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "::error::Timed out waiting for deployment $DEPLOYMENT_ID."
+              exit 1
+            fi
+            sleep 20
+          done

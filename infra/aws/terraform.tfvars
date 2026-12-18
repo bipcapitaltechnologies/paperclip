@@ -31,3 +31,11 @@ cpu_architecture = "ARM64"
 # After the first admin has accepted the bootstrap invite, set this to true and
 # re-apply to stop new sign-ups.
 disable_sign_up = false
+
+# GitHub Actions deploy role (github_deploy.tf). Pushes to this branch build
+# and roll out the app via .github/workflows/deploy-bip-capital.yml.
+github_repository    = "bipcapitaltechnologies/paperclip"
+github_deploy_branch = "bip-capital"
+
+# The account already has the GitHub OIDC provider; reuse it.
+create_github_oidc_provider = false
