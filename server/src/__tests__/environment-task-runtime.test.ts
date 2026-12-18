@@ -1,8 +1,10 @@
+import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { executionWorkspaces, environmentLeases, type Db } from "@paperclipai/db";
 import { environmentTaskErrorCodeData, environmentTaskOperationSchema, parseEnvironmentTaskResult, JsonRpcCallError, PluginEnvironmentTaskError,
-  readEnvironmentTaskErrorCode, readEnvironmentTaskErrorDiagnostic } from "@paperclipai/plugin-sdk";
+  PluginWorkspaceOperationError, readEnvironmentTaskErrorCode, readEnvironmentTaskErrorDiagnostic,
+  readWorkspaceOperationFailureReason, workspaceOperationErrorData } from "@paperclipai/plugin-sdk";
 import { executeEnvironmentTask, isSettledReadyRunnerState, settleDispatchedEnvironmentTask } from "../services/environment-task-runtime.js";
 import { NativeExecutionContext } from "../services/native-runtime/native-execution-context.js";
 import { beginRunStartupStages, clearAllRunStartupStages, getRunStartupStage, reportPluginStartupStage } from "../services/run-startup-stage.js";
@@ -50,10 +52,26 @@ describe("stopped Runner checkpoint settlement", () => {
   const idle = () => ({ schema: "paperclip.runner.durable.state.v1", lifecycle: "ready", lastControllerCommandSeq: 7,
     ackedSourceSeq: 11, nextSourceSeq: 12, outbox: [] as unknown[], processedCommands: { done: { status: "completed" } } as Record<string, unknown>,
     pendingTerminalDelivery: null, pendingProviderCleanup: null, warmTransition: null } as Record<string, unknown>);
-  it("treats only a ready journal at a fully settled cut as suspended", () => {
+  it("treats ready or fresh-bootstrap transport-exit journals at a fully settled cut as suspended", () => {
     expect(isSettledReadyRunnerState(idle())).toBe(true);
+    for (const recoverableFailure of [
+      "lease_expired_requires_bootstrap",
+      "transport_reconnect_deadline_exceeded",
+      "transport_reconnect_grace_exceeded",
+    ] as const) {
+      expect(
+        isSettledReadyRunnerState({ ...idle(), lifecycle: "recoverable_failure", recoverableFailure }),
+        recoverableFailure,
+      ).toBe(true);
+      expect(
+        isSettledReadyRunnerState({ ...idle(), lifecycle: "recoverable_failure", recoverableFailure, outbox: [{ sourceSeq: 12 }] }),
+        `${recoverableFailure} with pending outbox`,
+      ).toBe(false);
+    }
     for (const change of [
-      { lifecycle: "suspended" }, { lifecycle: "recoverable_failure" }, { lifecycle: "backpressure" }, { schema: "unknown" },
+      { lifecycle: "suspended" }, { lifecycle: "recoverable_failure" },
+      { lifecycle: "recoverable_failure", recoverableFailure: "provider_failed" },
+      { lifecycle: "backpressure" }, { schema: "unknown" },
       { outbox: [{ sourceSeq: 12 }] }, { outbox: undefined }, { ackedSourceSeq: 10 }, { nextSourceSeq: 0 }, { nextSourceSeq: undefined },
       { processedCommands: { turn: { status: "pending" } } }, { processedCommands: { turn: { status: "indeterminate" } } },
       { processedCommands: { turn: {} } }, { processedCommands: undefined }, { processedCommands: [] },
@@ -110,7 +128,15 @@ describe("plugin-provided Runner execution", () => {
     release();
     const result = await checked;
     if (preparationStopped) { expect(result).toEqual({ value: "completed", error: null }); expect(operations).toEqual(["stop", "status", "complete"]); }
-    else { expect(result.error?.message).toContain("termination is unconfirmed"); expect(fixture.sets).toContainEqual(expect.objectContaining({ status: "pending_cleanup", cleanupStatus: "failed" })); }
+    else {
+      expect(result.error?.message).toContain("termination is unconfirmed");
+      expect((result.error as { cleanupDiagnostic?: unknown })?.cleanupDiagnostic).toMatchObject({
+        stage: "status",
+        terminationConfirmed: false,
+        reason: "termination_unconfirmed",
+      });
+      expect(fixture.sets).toContainEqual(expect.objectContaining({ status: "pending_cleanup", cleanupStatus: "failed" }));
+    }
   });
   it.each([true, false])("checks startup preparation proof after resume observed the stop (%s)", async preparationStopped => {
     const value = row();
@@ -286,6 +312,32 @@ describe("plugin-provided Runner execution", () => {
     for(const path of ["//etc/passwd","../escape","a/../b","a\\b","https://example.test/file"]) expect(environmentTaskOperationSchema.safeParse({...operation,path}).success).toBe(false);
     expect(environmentTaskOperationSchema.safeParse({...operation,maxBytes:11*1024*1024}).success).toBe(false);
     expect(()=>parseEnvironmentTaskResult(operation,"attempt-1",{...result,taskId:"other"})).toThrow();
+  });
+  it("bounds workspace file writes to the active task identity and validated project scope", async () => {
+    const value=row();
+    const identity={runnerInstanceId:"runner",environmentLeaseId:leaseId,runId:"run",normalizedSessionId:"session",turnId:"turn",itemId:"item"};
+    Object.assign(value.lease.metadata,{runnerTaskIdentity:{...submit.runner}});
+    const bytes=Buffer.from("cases"), sha256=createHash("sha256").update(bytes).digest("hex");
+    const operation={kind:"write_file" as const,identity,projectIds:[projectId],path:"cases.json",mode:"create" as const,
+      base64:bytes.toString("base64"),byteSize:bytes.length,sha256};
+    const result={kind:"file_write",taskId:"attempt-1",outcome:"created",byteSize:bytes.length,sha256};
+    const workers=worker(result);
+    await expect(executeEnvironmentTask(database(value).db,workers as never,{companyId:"company",leaseId,operation})).resolves.toEqual(result);
+    workers.call.mockClear();
+    for(const invalid of [{...operation,projectIds:[]},{...operation,identity:{...identity,itemId:"foreign"}}]) {
+      await expect(executeEnvironmentTask(database(value).db,workers as never,{companyId:"company",leaseId,operation:invalid})).rejects.toThrow();
+    }
+    value.lease.expiresAt=new Date(0);
+    await expect(executeEnvironmentTask(database(value).db,workers as never,{companyId:"company",leaseId,operation})).rejects.toThrow("not active");
+    value.lease.expiresAt=null;
+    Object.assign(value.lease.metadata,{runnerTaskExecutionStopped:true});
+    await expect(executeEnvironmentTask(database(value).db,workers as never,{companyId:"company",leaseId,operation})).rejects.toThrow();
+    expect(workers.call).not.toHaveBeenCalled();
+    for(const path of ["/abs/cases.json","//etc/passwd","../escape","a/../b","a\\b","https://example.test/file"]) expect(environmentTaskOperationSchema.safeParse({...operation,path}).success).toBe(false);
+    for(const mode of ["replace","append"]) expect(environmentTaskOperationSchema.safeParse({...operation,mode}).success).toBe(false);
+    expect(environmentTaskOperationSchema.safeParse({...operation,byteSize:11*1024*1024}).success).toBe(false);
+    expect(()=>parseEnvironmentTaskResult(operation,"attempt-1",{...result,taskId:"other"})).toThrow();
+    expect(()=>parseEnvironmentTaskResult(operation,"attempt-1",{kind:"file",taskId:"attempt-1",base64:"",byteSize:0,sha256})).toThrow();
   });
   it("reads only the current task's saved identity and rejects inactive checkpoint operations", async () => {
     const value = row();
@@ -772,6 +824,22 @@ describe("plugin-provided Runner execution", () => {
       rpcErrorCode: "worker_error",
     });
     expect(JSON.stringify({ ...mismatchError, message: mismatchError.message })).not.toContain("secret-revision-token-456");
+
+    workers.call.mockRejectedValueOnce(new JsonRpcCallError({
+      code: -32002,
+      message: "secret-mount-token-789",
+      data: workspaceOperationErrorData(new PluginWorkspaceOperationError("storage_grant_unavailable")),
+    }));
+    const grantError = await executeEnvironmentTask(database().db, workers as never, { companyId: "company", leaseId, operation: submit }).catch(caught => caught);
+    expect(grantError.message).toBe("Project storage access is unavailable or out of date; reconcile the project's storage before retrying");
+    expect(readWorkspaceOperationFailureReason(grantError)).toBe("storage_grant_unavailable");
+    expect(grantError.pluginTaskError).toEqual({
+      operation: "submit",
+      rpcErrorCode: "worker_error",
+      workspaceFailureReason: "storage_grant_unavailable",
+    });
+    expect(JSON.stringify({ ...grantError, message: grantError.message })).not.toContain("secret-mount-token-789");
+    expect(grantError.cause).toBeUndefined();
   });
   it("accepts PRP identity characters and length limits", () => {
     for (const field of ["runnerId", "leaseId", "runId", "sessionId", "turnId", "itemId"]) {

@@ -138,6 +138,23 @@ describe("GET /health", () => {
     expect((await request(app).get("/health")).body.cloud.availableHarnesses).toEqual([]);
   });
 
+  it("publishes deployment native connector yield overrides when configured", async () => {
+    const env: Record<string, string | undefined> = {
+      PAPERCLIP_CLOUD_TENANT_SERVER_TOKEN: "tenant-token",
+      PAPERCLIP_PRIMARY_HOST: "example.paperclip.app",
+      PAPERCLIP_NATIVE_CONNECTOR_YIELD_OVERRIDES: '{"box":"native","slack":"yield"}',
+    };
+    const app = createApp(undefined, testServerInfo, undefined, env);
+    expect((await request(app).get("/health")).body.cloud.nativeConnectorYieldOverrides).toEqual({
+      box: "native",
+      slack: "yield",
+    });
+    delete env.PAPERCLIP_NATIVE_CONNECTOR_YIELD_OVERRIDES;
+    expect((await request(app).get("/health")).body.cloud.nativeConnectorYieldOverrides).toBeUndefined();
+    env.PAPERCLIP_NATIVE_CONNECTOR_YIELD_OVERRIDES = "invalid";
+    expect((await request(app).get("/health")).body.cloud.nativeConnectorYieldOverrides).toBeUndefined();
+  });
+
   it("lists operator-hidden settings and drops unknown keys", async () => {
     const app = createApp(undefined, testServerInfo, undefined, {
       PAPERCLIP_HIDDEN_SETTINGS: "instance.plugins,instance.adapters,instance.bogus",
@@ -629,6 +646,65 @@ describe("GET /health", () => {
       status: "ok",
       bootstrapStatus: "ready",
       bootstrapInviteActive: false,
+    });
+  });
+
+  it("omits version and serverVersion on 503 database outages for unauthenticated callers in authenticated mode", async () => {
+    const { healthRoutes } = await import("../routes/health.js");
+    const failingDb = {
+      execute: vi.fn().mockRejectedValue(new Error("connect ECONNREFUSED")),
+    } as unknown as Db;
+
+    const anonApp = express();
+    anonApp.use((req, _res, next) => {
+      (req as any).actor = { type: "none", source: "none" };
+      next();
+    });
+    anonApp.use(
+      "/health",
+      healthRoutes(failingDb, {
+        deploymentMode: "authenticated",
+        deploymentExposure: "public",
+        authReady: true,
+        companyDeletionEnabled: false,
+        serverInfo: testServerInfo,
+      }),
+    );
+
+    const anonRes = await request(anonApp).get("/health").expect(503);
+    expect(anonRes.body).toEqual({
+      status: "unhealthy",
+      commit: testServerInfo.git.fullSha,
+      error: "database_unreachable",
+    });
+    expect(anonRes.body.version).toBeUndefined();
+    expect(anonRes.body.serverVersion).toBeUndefined();
+    expect(anonRes.body.serverInfo).toBeUndefined();
+
+    const boardApp = express();
+    boardApp.use((req, _res, next) => {
+      (req as any).actor = { type: "board", userId: "user-1", source: "session" };
+      next();
+    });
+    boardApp.use(
+      "/health",
+      healthRoutes(failingDb, {
+        deploymentMode: "authenticated",
+        deploymentExposure: "public",
+        authReady: true,
+        companyDeletionEnabled: false,
+        serverInfo: testServerInfo,
+      }),
+    );
+
+    const boardRes = await request(boardApp).get("/health").expect(503);
+    expect(boardRes.body).toEqual({
+      status: "unhealthy",
+      version: serverVersion,
+      serverVersion,
+      commit: testServerInfo.git.fullSha,
+      error: "database_unreachable",
+      serverInfo: testServerInfo,
     });
   });
 });
