@@ -27,9 +27,22 @@ variable "create_github_oidc_provider" {
   default     = true
 }
 
+variable "github_oidc_subject_prefix" {
+  description = <<-EOT
+    Subject prefix GitHub puts in this repository's OIDC tokens. Leave empty for
+    the classic "repo:<owner>/<name>" form. Repositories with immutable subject
+    claims use "repo:<owner>@<owner-id>/<name>@<repo-id>"; read the exact value
+    with `gh api repos/<owner>/<name>/actions/oidc/customization/sub`
+    (sub_claim_prefix).
+  EOT
+  type        = string
+  default     = ""
+}
+
 locals {
   github_deploy_enabled = var.github_repository != ""
   github_oidc_url       = "token.actions.githubusercontent.com"
+  github_subject_prefix = var.github_oidc_subject_prefix != "" ? var.github_oidc_subject_prefix : "repo:${var.github_repository}"
 }
 
 resource "aws_iam_openid_connect_provider" "github" {
@@ -72,7 +85,7 @@ data "aws_iam_policy_document" "github_deploy_assume" {
     condition {
       test     = "StringEquals"
       variable = "${local.github_oidc_url}:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/${var.github_deploy_branch}"]
+      values   = ["${local.github_subject_prefix}:ref:refs/heads/${var.github_deploy_branch}"]
     }
   }
 }

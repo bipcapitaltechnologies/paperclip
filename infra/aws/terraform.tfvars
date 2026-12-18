@@ -37,5 +37,9 @@ disable_sign_up = false
 github_repository    = "bipcapitaltechnologies/paperclip"
 github_deploy_branch = "bip-capital"
 
+# This repo uses GitHub's immutable OIDC subject claims (owner/repo IDs).
+# From: gh api repos/bipcapitaltechnologies/paperclip/actions/oidc/customization/sub
+github_oidc_subject_prefix = "repo:bipcapitaltechnologies@73179084/paperclip@1483619600"
+
 # The account already has the GitHub OIDC provider; reuse it.
 create_github_oidc_provider = false
