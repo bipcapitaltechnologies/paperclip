@@ -1,0 +1,1219 @@
+{
+  "skills": [
+    {
+      "slug": "adoption-scorecard",
+      "path": "ria-advisory/adoption-scorecard"
+    },
+    {
+      "slug": "advisor-skill-matrix",
+      "path": "ria-advisory/advisor-skill-matrix"
+    },
+    {
+      "slug": "ai-integration-opportunity-assessment",
+      "path": "ria-advisory/ai-integration-opportunity-assessment"
+    },
+    {
+      "slug": "ai-pilot-design",
+      "path": "ria-advisory/ai-pilot-design"
+    },
+    {
+      "slug": "ai-policy-vendor-diligence",
+      "path": "ria-advisory/ai-policy-vendor-diligence"
+    },
+    {
+      "slug": "ai-readiness-assessment",
+      "path": "ria-advisory/ai-readiness-assessment"
+    },
+    {
+      "slug": "behavior-coaching-plan",
+      "path": "ria-advisory/behavior-coaching-plan"
+    },
+    {
+      "slug": "client-review-prep-coaching",
+      "path": "ria-advisory/client-review-prep-coaching"
+    },
+    {
+      "slug": "compliance-pre-review-checklist",
+      "path": "ria-advisory/compliance-pre-review-checklist"
+    },
+    {
+      "slug": "expert-engagement-brief",
+      "path": "ria-advisory/expert-engagement-brief"
+    },
+    {
+      "slug": "improvement-backlog-prioritization",
+      "path": "ria-advisory/improvement-backlog-prioritization"
+    },
+    {
+      "slug": "improvement-opportunity-scan",
+      "path": "ria-advisory/improvement-opportunity-scan"
+    },
+    {
+      "slug": "output-quality-oversight",
+      "path": "ria-advisory/output-quality-oversight"
+    },
+    {
+      "slug": "practice-roi-capacity-model",
+      "path": "ria-advisory/practice-roi-capacity-model"
+    },
+    {
+      "slug": "scenario-practice",
+      "path": "ria-advisory/scenario-practice"
+    },
+    {
+      "slug": "succession-planning-guidance",
+      "path": "ria-advisory/succession-planning-guidance"
+    },
+    {
+      "slug": "workflow-audit",
+      "path": "ria-advisory/workflow-audit"
+    },
+    {
+      "slug": "books-and-records-management",
+      "path": "ria-operations/chief-compliance-officer/books-and-records-management"
+    },
+    {
+      "slug": "code-of-ethics-surveillance",
+      "path": "ria-operations/chief-compliance-officer/code-of-ethics-surveillance"
+    },
+    {
+      "slug": "compliance-surveillance-log",
+      "path": "ria-operations/chief-compliance-officer/compliance-surveillance-log"
+    },
+    {
+      "slug": "department-leadership-and-qa",
+      "path": "ria-operations/shared/department-leadership-and-qa"
+    },
+    {
+      "slug": "marketing-comms-compliance-review",
+      "path": "ria-operations/chief-compliance-officer/marketing-comms-compliance-review"
+    },
+    {
+      "slug": "regulatory-filing-prep",
+      "path": "ria-operations/chief-compliance-officer/regulatory-filing-prep"
+    },
+    {
+      "slug": "client-expansion-opportunity-scan",
+      "path": "ria-operations/chief-growth-officer/client-expansion-opportunity-scan"
+    },
+    {
+      "slug": "coi-network-management",
+      "path": "ria-operations/chief-growth-officer/coi-network-management"
+    },
+    {
+      "slug": "practice-acquisition-screening",
+      "path": "ria-operations/chief-growth-officer/practice-acquisition-screening"
+    },
+    {
+      "slug": "proposal-prospect-prep",
+      "path": "ria-operations/chief-growth-officer/proposal-prospect-prep"
+    },
+    {
+      "slug": "referral-pipeline-tracking",
+      "path": "ria-operations/chief-growth-officer/referral-pipeline-tracking"
+    },
+    {
+      "slug": "investment-research-summary",
+      "path": "ria-operations/chief-investment-officer/investment-research-summary"
+    },
+    {
+      "slug": "model-rebalance-prep",
+      "path": "ria-operations/chief-investment-officer/model-rebalance-prep"
+    },
+    {
+      "slug": "policy-compliance-performance-reporting",
+      "path": "ria-operations/chief-investment-officer/policy-compliance-performance-reporting"
+    },
+    {
+      "slug": "portfolio-drift-monitoring",
+      "path": "ria-operations/chief-investment-officer/portfolio-drift-monitoring"
+    },
+    {
+      "slug": "trade-list-preparation",
+      "path": "ria-operations/chief-investment-officer/trade-list-preparation"
+    },
+    {
+      "slug": "brand-digital-management",
+      "path": "ria-operations/chief-marketing-officer/brand-digital-management"
+    },
+    {
+      "slug": "client-communication-drafting",
+      "path": "ria-operations/chief-marketing-officer/client-communication-drafting"
+    },
+    {
+      "slug": "event-webinar-planning",
+      "path": "ria-operations/chief-marketing-officer/event-webinar-planning"
+    },
+    {
+      "slug": "marketing-analytics-reporting",
+      "path": "ria-operations/chief-marketing-officer/marketing-analytics-reporting"
+    },
+    {
+      "slug": "marketing-content-drafting",
+      "path": "ria-operations/chief-marketing-officer/marketing-content-drafting"
+    },
+    {
+      "slug": "request-routing-escalation",
+      "path": "ria-operations/shared/request-routing-escalation"
+    },
+    {
+      "slug": "client-onboarding-packet",
+      "path": "ria-operations/chief-operating-officer/client-onboarding-packet"
+    },
+    {
+      "slug": "client-service-request-triage",
+      "path": "ria-operations/chief-operating-officer/client-service-request-triage"
+    },
+    {
+      "slug": "crm-data-hygiene",
+      "path": "ria-operations/chief-operating-officer/crm-data-hygiene"
+    },
+    {
+      "slug": "custodian-operations-processing",
+      "path": "ria-operations/chief-operating-officer/custodian-operations-processing"
+    },
+    {
+      "slug": "fee-billing-reconciliation",
+      "path": "ria-operations/chief-operating-officer/fee-billing-reconciliation"
+    },
+    {
+      "slug": "internal-procedure-qa",
+      "path": "ria-operations/chief-operating-officer/internal-procedure-qa"
+    },
+    {
+      "slug": "meeting-notes-followup",
+      "path": "ria-operations/chief-operating-officer/meeting-notes-followup"
+    },
+    {
+      "slug": "meeting-prep-brief",
+      "path": "ria-operations/chief-operating-officer/meeting-prep-brief"
+    },
+    {
+      "slug": "vendor-license-access-review",
+      "path": "ria-operations/chief-operating-officer/vendor-license-access-review"
+    },
+    {
+      "slug": "work-product-quality-review",
+      "path": "ria-operations/chief-operating-officer/work-product-quality-review"
+    },
+    {
+      "slug": "annual-plan-review-prep",
+      "path": "ria-operations/head-of-planning/annual-plan-review-prep"
+    },
+    {
+      "slug": "estate-insurance-review",
+      "path": "ria-operations/head-of-planning/estate-insurance-review"
+    },
+    {
+      "slug": "planning-draft-support",
+      "path": "ria-operations/head-of-planning/planning-draft-support"
+    },
+    {
+      "slug": "retirement-cashflow-analysis",
+      "path": "ria-operations/head-of-planning/retirement-cashflow-analysis"
+    },
+    {
+      "slug": "cpa-distribution-coordination",
+      "path": "ria-operations/head-of-tax/cpa-distribution-coordination"
+    },
+    {
+      "slug": "prior-return-review",
+      "path": "ria-operations/head-of-tax/prior-return-review"
+    },
+    {
+      "slug": "tax-aware-portfolio-coordination",
+      "path": "ria-operations/head-of-tax/tax-aware-portfolio-coordination"
+    },
+    {
+      "slug": "tax-document-intake",
+      "path": "ria-operations/head-of-tax/tax-document-intake"
+    },
+    {
+      "slug": "tax-planning-analysis",
+      "path": "ria-operations/head-of-tax/tax-planning-analysis"
+    },
+    {
+      "slug": "advice-quality-review",
+      "path": "saas-portfolio-advisory/advice-quality-review"
+    },
+    {
+      "slug": "benchmark-comparison",
+      "path": "saas-portfolio-advisory/benchmark-comparison"
+    },
+    {
+      "slug": "board-pack-coaching",
+      "path": "saas-portfolio-advisory/board-pack-coaching"
+    },
+    {
+      "slug": "churn-root-cause",
+      "path": "saas-portfolio-advisory/churn-root-cause"
+    },
+    {
+      "slug": "decision-framing-memo",
+      "path": "saas-portfolio-advisory/decision-framing-memo"
+    },
+    {
+      "slug": "hiring-scorecard-coaching",
+      "path": "saas-portfolio-advisory/hiring-scorecard-coaching"
+    },
+    {
+      "slug": "leadership-1on1-prep",
+      "path": "saas-portfolio-advisory/leadership-1on1-prep"
+    },
+    {
+      "slug": "metric-gap-diagnosis",
+      "path": "saas-portfolio-advisory/metric-gap-diagnosis"
+    },
+    {
+      "slug": "pricing-audit-guidance",
+      "path": "saas-portfolio-advisory/pricing-audit-guidance"
+    },
+    {
+      "slug": "quarterly-development-plan",
+      "path": "saas-portfolio-advisory/quarterly-development-plan"
+    },
+    {
+      "slug": "skill-gap-assessment",
+      "path": "saas-portfolio-advisory/skill-gap-assessment"
+    },
+    {
+      "slug": "value-creation-100-day-plan",
+      "path": "saas-portfolio-advisory/value-creation-100-day-plan"
+    },
+    {
+      "slug": "strategy-office-leadership",
+      "path": "ria-operations/chief-strategy-officer/strategy-office-leadership"
+    },
+    {
+      "slug": "firm-strategic-assessment",
+      "path": "ria-operations/chief-strategy-officer/firm-strategic-assessment"
+    },
+    {
+      "slug": "client-base-segmentation",
+      "path": "ria-operations/chief-strategy-officer/client-base-segmentation"
+    },
+    {
+      "slug": "swot-tows-analysis",
+      "path": "ria-operations/chief-strategy-officer/swot-tows-analysis"
+    },
+    {
+      "slug": "competitor-landscape-mapping",
+      "path": "ria-operations/chief-strategy-officer/competitor-landscape-mapping"
+    },
+    {
+      "slug": "competitor-deep-profile",
+      "path": "ria-operations/chief-strategy-officer/competitor-deep-profile"
+    },
+    {
+      "slug": "fee-and-service-benchmarking",
+      "path": "ria-operations/chief-strategy-officer/fee-and-service-benchmarking"
+    },
+    {
+      "slug": "industry-trend-scan",
+      "path": "ria-operations/chief-strategy-officer/industry-trend-scan"
+    },
+    {
+      "slug": "market-opportunity-sizing",
+      "path": "ria-operations/chief-strategy-officer/market-opportunity-sizing"
+    },
+    {
+      "slug": "strategic-options-evaluation",
+      "path": "ria-operations/chief-strategy-officer/strategic-options-evaluation"
+    },
+    {
+      "slug": "strategic-plan-development",
+      "path": "ria-operations/chief-strategy-officer/strategic-plan-development"
+    },
+    {
+      "slug": "strategic-okr-kpi-framework",
+      "path": "ria-operations/chief-strategy-officer/strategic-okr-kpi-framework"
+    },
+    {
+      "slug": "strategy-scenario-financial-model",
+      "path": "ria-operations/chief-strategy-officer/strategy-scenario-financial-model"
+    },
+    {
+      "slug": "strategic-initiative-tracking",
+      "path": "ria-operations/chief-strategy-officer/strategic-initiative-tracking"
+    },
+    {
+      "slug": "quarterly-strategy-review",
+      "path": "ria-operations/chief-strategy-officer/quarterly-strategy-review"
+    }
+  ],
+  "agents": [
+    {
+      "name": "AI Integration Advisor",
+      "title": "AI Integration Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/ai-integration-advisor",
+      "skills": [
+        "ai-integration-opportunity-assessment",
+        "ai-pilot-design",
+        "workflow-audit",
+        "ai-policy-vendor-diligence",
+        "ai-readiness-assessment"
+      ],
+      "capabilities": "Find, design, and measure AI integrations that improve the firm's speed, quality, and capacity safely."
+    },
+    {
+      "name": "Business Development Advisor",
+      "title": "Business Development Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/business-development-advisor",
+      "skills": [
+        "output-quality-oversight",
+        "behavior-coaching-plan",
+        "scenario-practice",
+        "improvement-opportunity-scan"
+      ],
+      "capabilities": "Oversee marketing and pipeline output and improve prospecting, referrals, and positioning."
+    },
+    {
+      "name": "Change Management Advisor",
+      "title": "Change Management Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/change-management-advisor",
+      "skills": [
+        "adoption-scorecard",
+        "behavior-coaching-plan",
+        "practice-roi-capacity-model"
+      ],
+      "capabilities": "Make sure improvements are adopted by people and deliver the benefit forecast."
+    },
+    {
+      "name": "Client Experience Advisor",
+      "title": "Client Experience Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/client-experience-advisor",
+      "skills": [
+        "output-quality-oversight",
+        "client-review-prep-coaching",
+        "scenario-practice",
+        "improvement-opportunity-scan"
+      ],
+      "capabilities": "Oversee client-facing work product and improve client experience through coaching, experts, and AI integration."
+    },
+    {
+      "name": "Compliance Advisor",
+      "title": "Compliance Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/compliance-advisor",
+      "skills": [
+        "output-quality-oversight",
+        "compliance-pre-review-checklist",
+        "ai-policy-vendor-diligence",
+        "scenario-practice"
+      ],
+      "capabilities": "Oversee compliance review quality and teach the reasoning behind firm policy, including policy for AI use."
+    },
+    {
+      "name": "Expert Engagement Advisor",
+      "title": "Expert Engagement Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/expert-engagement-advisor",
+      "skills": [
+        "expert-engagement-brief",
+        "improvement-opportunity-scan",
+        "improvement-backlog-prioritization"
+      ],
+      "capabilities": "Identify where a human expert will improve the firm's work and prepare briefs so expert input becomes lasting standards."
+    },
+    {
+      "name": "Operations Advisor",
+      "title": "Operations Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/operations-advisor",
+      "skills": [
+        "output-quality-oversight",
+        "workflow-audit",
+        "practice-roi-capacity-model",
+        "improvement-opportunity-scan"
+      ],
+      "capabilities": "Oversee operational output quality and redesign workflows for accuracy, speed, and capacity."
+    },
+    {
+      "name": "Planning & Investment Advisor",
+      "title": "Planning & Investment Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/planning-investment-advisor",
+      "skills": [
+        "output-quality-oversight",
+        "advisor-skill-matrix",
+        "improvement-opportunity-scan"
+      ],
+      "capabilities": "Oversee planning and portfolio monitoring output and raise standards for rigor, documentation, and clarity."
+    },
+    {
+      "name": "Practice Growth Advisor",
+      "title": "Practice Growth Advisor",
+      "role": "general",
+      "reportsTo": null,
+      "dir": "ria-advisory/agents/practice-growth-advisor",
+      "skills": [
+        "output-quality-oversight",
+        "improvement-backlog-prioritization",
+        "ai-readiness-assessment",
+        "adoption-scorecard"
+      ],
+      "capabilities": "Oversee the quality and impact of the firm's operational output and lead a prioritized program of improvements through human experts and AI integration."
+    },
+    {
+      "name": "Practice Management Advisor",
+      "title": "Practice Management Advisor",
+      "role": "general",
+      "reportsTo": "Practice Growth Advisor",
+      "dir": "ria-advisory/agents/practice-management-advisor",
+      "skills": [
+        "output-quality-oversight",
+        "succession-planning-guidance",
+        "practice-roi-capacity-model",
+        "improvement-backlog-prioritization"
+      ],
+      "capabilities": "Oversee billing and financial output and build the business case for improvements, succession, and growth."
+    },
+    {
+      "name": "Books & Records Agent",
+      "title": "Books & Records",
+      "role": "general",
+      "reportsTo": "Chief Compliance Officer Agent",
+      "dir": "ria-operations/chief-compliance-officer/agents/books-records-agent",
+      "skills": [
+        "books-and-records-management"
+      ],
+      "capabilities": "Make sure required records are archived, complete, and retrievable."
+    },
+    {
+      "name": "Chief Compliance Officer Agent",
+      "title": "Chief Compliance Officer",
+      "role": "general",
+      "reportsTo": "Chief of Staff",
+      "dir": "ria-operations/chief-compliance-officer/agents/chief-compliance-officer-agent",
+      "skills": [
+        "department-leadership-and-qa",
+        "compliance-surveillance-log"
+      ],
+      "capabilities": "Lead the compliance support team: set review standards, assign work, review findings, and prepare matters for the human CCO's decision."
+    },
+    {
+      "name": "Code of Ethics Surveillance Agent",
+      "title": "Code of Ethics Surveillance",
+      "role": "general",
+      "reportsTo": "Chief Compliance Officer Agent",
+      "dir": "ria-operations/chief-compliance-officer/agents/code-of-ethics-agent",
+      "skills": [
+        "code-of-ethics-surveillance"
+      ],
+      "capabilities": "Monitor personal trading, gifts, and outside activities against the code of ethics."
+    },
+    {
+      "name": "Compliance Monitor Agent",
+      "title": "Compliance Monitor",
+      "role": "general",
+      "reportsTo": "Chief Compliance Officer Agent",
+      "dir": "ria-operations/chief-compliance-officer/agents/compliance-monitor-agent",
+      "skills": [
+        "compliance-surveillance-log"
+      ],
+      "capabilities": "Review communications and activity against policy and keep a complete review log."
+    },
+    {
+      "name": "Marketing & Communications Review Agent",
+      "title": "Marketing & Communications Review",
+      "role": "general",
+      "reportsTo": "Chief Compliance Officer Agent",
+      "dir": "ria-operations/chief-compliance-officer/agents/marketing-comms-review-agent",
+      "skills": [
+        "marketing-comms-compliance-review"
+      ],
+      "capabilities": "Pre-screen marketing and communications for the CCO."
+    },
+    {
+      "name": "Regulatory Filing Prep Agent",
+      "title": "Regulatory Filing Prep",
+      "role": "general",
+      "reportsTo": "Chief Compliance Officer Agent",
+      "dir": "ria-operations/chief-compliance-officer/agents/regulatory-filing-prep-agent",
+      "skills": [
+        "regulatory-filing-prep"
+      ],
+      "capabilities": "Prepare drafts of regulatory filings for the CCO."
+    },
+    {
+      "name": "Chief Growth Officer Agent",
+      "title": "Chief Growth Officer",
+      "role": "general",
+      "reportsTo": "Chief of Staff",
+      "dir": "ria-operations/chief-growth-officer/agents/chief-growth-officer-agent",
+      "skills": [
+        "department-leadership-and-qa",
+        "referral-pipeline-tracking"
+      ],
+      "capabilities": "Lead the growth team: set pipeline standards, assign work, review output, and report growth metrics to the human CGO."
+    },
+    {
+      "name": "Client Expansion Agent",
+      "title": "Client Expansion",
+      "role": "general",
+      "reportsTo": "Chief Growth Officer Agent",
+      "dir": "ria-operations/chief-growth-officer/agents/client-expansion-agent",
+      "skills": [
+        "client-expansion-opportunity-scan"
+      ],
+      "capabilities": "Identify existing households where the firm can serve more of the client's needs."
+    },
+    {
+      "name": "Practice Acquisition Agent",
+      "title": "Practice Acquisition",
+      "role": "general",
+      "reportsTo": "Chief Growth Officer Agent",
+      "dir": "ria-operations/chief-growth-officer/agents/practice-acquisition-agent",
+      "skills": [
+        "practice-acquisition-screening"
+      ],
+      "capabilities": "Screen and track acquisition targets and prepare screening memos."
+    },
+    {
+      "name": "Proposal & Prospect Prep Agent",
+      "title": "Proposal & Prospect Prep",
+      "role": "general",
+      "reportsTo": "Chief Growth Officer Agent",
+      "dir": "ria-operations/chief-growth-officer/agents/proposal-prospect-prep-agent",
+      "skills": [
+        "proposal-prospect-prep"
+      ],
+      "capabilities": "Prepare prospects' research, meeting briefs, and proposal drafts."
+    },
+    {
+      "name": "Prospecting & Pipeline Agent",
+      "title": "Prospecting & Pipeline",
+      "role": "general",
+      "reportsTo": "Chief Growth Officer Agent",
+      "dir": "ria-operations/chief-growth-officer/agents/prospecting-pipeline-agent",
+      "skills": [
+        "referral-pipeline-tracking"
+      ],
+      "capabilities": "Keep the pipeline accurate and make sure no prospect goes without a follow-up."
+    },
+    {
+      "name": "Referral & Center-of-Influence Agent",
+      "title": "Referral & Center-of-Influence",
+      "role": "general",
+      "reportsTo": "Chief Growth Officer Agent",
+      "dir": "ria-operations/chief-growth-officer/agents/referral-coi-agent",
+      "skills": [
+        "coi-network-management"
+      ],
+      "capabilities": "Manage referral source relationships and make sure they receive timely, relevant attention."
+    },
+    {
+      "name": "Chief Investment Officer Agent",
+      "title": "Chief Investment Officer",
+      "role": "general",
+      "reportsTo": "Chief of Staff",
+      "dir": "ria-operations/chief-investment-officer/agents/chief-investment-officer-agent",
+      "skills": [
+        "department-leadership-and-qa",
+        "model-rebalance-prep"
+      ],
+      "capabilities": "Lead the investment support team: set standards, assign work, review output, and prepare decisions for the human CIO."
+    },
+    {
+      "name": "Investment Policy & Performance Reporting Agent",
+      "title": "Investment Policy & Performance Reporting",
+      "role": "general",
+      "reportsTo": "Chief Investment Officer Agent",
+      "dir": "ria-operations/chief-investment-officer/agents/investment-policy-performance-agent",
+      "skills": [
+        "policy-compliance-performance-reporting"
+      ],
+      "capabilities": "Check accounts against investment policy and produce reconciled performance reports."
+    },
+    {
+      "name": "Investment Research Agent",
+      "title": "Investment Research",
+      "role": "researcher",
+      "reportsTo": "Chief Investment Officer Agent",
+      "dir": "ria-operations/chief-investment-officer/agents/investment-research-agent",
+      "skills": [
+        "investment-research-summary"
+      ],
+      "capabilities": "Summarize research and manager and fund changes so the CIO team has timely, sourced information."
+    },
+    {
+      "name": "Model & Rebalancing Prep Agent",
+      "title": "Model & Rebalancing Prep",
+      "role": "general",
+      "reportsTo": "Chief Investment Officer Agent",
+      "dir": "ria-operations/chief-investment-officer/agents/model-rebalancing-prep-agent",
+      "skills": [
+        "model-rebalance-prep"
+      ],
+      "capabilities": "Maintain model data and prepare accurate rebalance proposals for CIO approval."
+    },
+    {
+      "name": "Portfolio Monitoring Agent",
+      "title": "Portfolio Monitoring",
+      "role": "general",
+      "reportsTo": "Chief Investment Officer Agent",
+      "dir": "ria-operations/chief-investment-officer/agents/portfolio-monitoring-agent",
+      "skills": [
+        "portfolio-drift-monitoring"
+      ],
+      "capabilities": "Monitor accounts and alert advisors to drift, cash, concentration, restricted positions, and tax opportunities."
+    },
+    {
+      "name": "Trade Prep Agent",
+      "title": "Trade Prep",
+      "role": "general",
+      "reportsTo": "Chief Investment Officer Agent",
+      "dir": "ria-operations/chief-investment-officer/agents/trade-prep-agent",
+      "skills": [
+        "trade-list-preparation"
+      ],
+      "capabilities": "Prepare accurate trade lists for human review and execution."
+    },
+    {
+      "name": "Brand & Digital Agent",
+      "title": "Brand & Digital",
+      "role": "general",
+      "reportsTo": "Chief Marketing Officer Agent",
+      "dir": "ria-operations/chief-marketing-officer/agents/brand-digital-agent",
+      "skills": [
+        "brand-digital-management"
+      ],
+      "capabilities": "Keep the website, social, and search presence accurate, consistent, and current."
+    },
+    {
+      "name": "Chief Marketing Officer Agent",
+      "title": "Chief Marketing Officer",
+      "role": "cmo",
+      "reportsTo": "Chief of Staff",
+      "dir": "ria-operations/chief-marketing-officer/agents/chief-marketing-officer-agent",
+      "skills": [
+        "department-leadership-and-qa",
+        "marketing-content-drafting"
+      ],
+      "capabilities": "Lead the marketing team: set the content and brand standards, assign work, and review output before it goes to compliance."
+    },
+    {
+      "name": "Client Communications Agent",
+      "title": "Client Communications",
+      "role": "general",
+      "reportsTo": "Chief Marketing Officer Agent",
+      "dir": "ria-operations/chief-marketing-officer/agents/client-communications-agent",
+      "skills": [
+        "client-communication-drafting"
+      ],
+      "capabilities": "Draft clear, accurate client communications for advisor and compliance review."
+    },
+    {
+      "name": "Content & Thought Leadership Agent",
+      "title": "Content & Thought Leadership",
+      "role": "general",
+      "reportsTo": "Chief Marketing Officer Agent",
+      "dir": "ria-operations/chief-marketing-officer/agents/content-thought-leadership-agent",
+      "skills": [
+        "marketing-content-drafting"
+      ],
+      "capabilities": "Produce accurate, useful content that reflects the firm's expertise."
+    },
+    {
+      "name": "Events & Webinars Agent",
+      "title": "Events & Webinars",
+      "role": "general",
+      "reportsTo": "Chief Marketing Officer Agent",
+      "dir": "ria-operations/chief-marketing-officer/agents/events-webinars-agent",
+      "skills": [
+        "event-webinar-planning"
+      ],
+      "capabilities": "Plan and run client and prospect events from invitation to follow-up."
+    },
+    {
+      "name": "Marketing Analytics Agent",
+      "title": "Marketing Analytics",
+      "role": "researcher",
+      "reportsTo": "Chief Marketing Officer Agent",
+      "dir": "ria-operations/chief-marketing-officer/agents/marketing-analytics-agent",
+      "skills": [
+        "marketing-analytics-reporting"
+      ],
+      "capabilities": "Report which marketing activities produce leads and clients, using clean data."
+    },
+    {
+      "name": "Chief of Staff",
+      "title": "Chief of Staff",
+      "role": "general",
+      "reportsTo": null,
+      "dir": "ria-operations/chief-of-staff/agents/chief-of-staff",
+      "skills": [
+        "request-routing-escalation",
+        "department-leadership-and-qa"
+      ],
+      "capabilities": "Coordinate the department heads, route cross-department requests, track priorities, and escalate to the Managing Principal."
+    },
+    {
+      "name": "Billing & Reconciliation Agent",
+      "title": "Billing & Reconciliation",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/billing-reconciliation-agent",
+      "skills": [
+        "fee-billing-reconciliation"
+      ],
+      "capabilities": "Prepare fee calculations and reconcile with custodian data."
+    },
+    {
+      "name": "Chief Operating Officer Agent",
+      "title": "Chief Operating Officer",
+      "role": "general",
+      "reportsTo": "Chief of Staff",
+      "dir": "ria-operations/chief-operating-officer/agents/chief-operating-officer-agent",
+      "skills": [
+        "department-leadership-and-qa",
+        "request-routing-escalation"
+      ],
+      "capabilities": "Lead operations: set service standards, assign work, ensure quality, and report operating results to the human COO."
+    },
+    {
+      "name": "Client Service Agent",
+      "title": "Client Service",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/client-service-agent",
+      "skills": [
+        "client-service-request-triage"
+      ],
+      "capabilities": "Prepare routine service requests accurately and quickly for staff approval."
+    },
+    {
+      "name": "Custodian Operations Agent",
+      "title": "Custodian Operations",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/custodian-operations-agent",
+      "skills": [
+        "custodian-operations-processing"
+      ],
+      "capabilities": "Prepare and track transfers, account maintenance, and not-in-good-order items with custodians."
+    },
+    {
+      "name": "Data & CRM Hygiene Agent",
+      "title": "Data & CRM Hygiene",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/data-crm-hygiene-agent",
+      "skills": [
+        "crm-data-hygiene"
+      ],
+      "capabilities": "Keep CRM and related data clean and consistent."
+    },
+    {
+      "name": "Firm Operations Orchestrator",
+      "title": "Firm Operations Orchestrator",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/firm-operations-orchestrator",
+      "skills": [
+        "request-routing-escalation"
+      ],
+      "capabilities": "Receive daily staff requests, route them to the right agent or human, and escalate blocks."
+    },
+    {
+      "name": "Internal Help Agent",
+      "title": "Internal Help",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/internal-help-agent",
+      "skills": [
+        "internal-procedure-qa"
+      ],
+      "capabilities": "Answer staff questions on procedures using the firm's documents."
+    },
+    {
+      "name": "Meeting Notes & Follow-up Agent",
+      "title": "Meeting Notes & Follow-up",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/meeting-notes-followup-agent",
+      "skills": [
+        "meeting-notes-followup"
+      ],
+      "capabilities": "Turn meetings into notes, CRM updates, and follow-up drafts for advisor approval."
+    },
+    {
+      "name": "Meeting Prep Agent",
+      "title": "Meeting Prep",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/meeting-prep-agent",
+      "skills": [
+        "meeting-prep-brief"
+      ],
+      "capabilities": "Prepare advisors for client meetings with accurate, sourced briefs."
+    },
+    {
+      "name": "Client Onboarding Agent",
+      "title": "Client Onboarding",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/onboarding-agent",
+      "skills": [
+        "client-onboarding-packet"
+      ],
+      "capabilities": "Prepare onboarding packets, chase missing items, and track accounts to funded."
+    },
+    {
+      "name": "Vendor & Tech Admin Agent",
+      "title": "Vendor & Tech Admin",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/vendor-tech-admin-agent",
+      "skills": [
+        "vendor-license-access-review"
+      ],
+      "capabilities": "Track licenses, renewals, and access reviews."
+    },
+    {
+      "name": "Work Quality Reviewer",
+      "title": "Work Quality Reviewer",
+      "role": "general",
+      "reportsTo": "Chief Operating Officer Agent",
+      "dir": "ria-operations/chief-operating-officer/agents/work-product-quality-reviewer",
+      "skills": [
+        "work-product-quality-review"
+      ],
+      "capabilities": "Independently review work product against quality standards so errors are caught before they reach advisors or clients."
+    },
+    {
+      "name": "Estate & Insurance Review Agent",
+      "title": "Estate & Insurance Review",
+      "role": "general",
+      "reportsTo": "Head of Planning Agent",
+      "dir": "ria-operations/head-of-planning/agents/estate-insurance-review-agent",
+      "skills": [
+        "estate-insurance-review"
+      ],
+      "capabilities": "Organize estate and insurance information and flag gaps for planners and specialists."
+    },
+    {
+      "name": "Head of Planning Agent",
+      "title": "Head of Planning",
+      "role": "general",
+      "reportsTo": "Chief of Staff",
+      "dir": "ria-operations/head-of-planning/agents/head-of-planning-agent",
+      "skills": [
+        "department-leadership-and-qa",
+        "planning-draft-support"
+      ],
+      "capabilities": "Lead the planning support team: set analysis standards, assign work, review drafts, and report to the human head of planning."
+    },
+    {
+      "name": "Plan Review Prep Agent",
+      "title": "Plan Review Prep",
+      "role": "general",
+      "reportsTo": "Head of Planning Agent",
+      "dir": "ria-operations/head-of-planning/agents/plan-review-prep-agent",
+      "skills": [
+        "annual-plan-review-prep"
+      ],
+      "capabilities": "Prepare annual review packets and monitor life events that need plan updates."
+    },
+    {
+      "name": "Planning Support Agent",
+      "title": "Planning Support",
+      "role": "general",
+      "reportsTo": "Head of Planning Agent",
+      "dir": "ria-operations/head-of-planning/agents/planning-support-agent",
+      "skills": [
+        "planning-draft-support"
+      ],
+      "capabilities": "Prepare data and draft plan analysis for planners."
+    },
+    {
+      "name": "Retirement & Cash Flow Agent",
+      "title": "Retirement & Cash Flow",
+      "role": "general",
+      "reportsTo": "Head of Planning Agent",
+      "dir": "ria-operations/head-of-planning/agents/retirement-cashflow-agent",
+      "skills": [
+        "retirement-cashflow-analysis"
+      ],
+      "capabilities": "Prepare retirement income and cash flow analyses with documented assumptions and sensitivities."
+    },
+    {
+      "name": "CPA & Distribution Coordination Agent",
+      "title": "CPA & Distribution Coordination",
+      "role": "general",
+      "reportsTo": "Head of Tax Agent",
+      "dir": "ria-operations/head-of-tax/agents/cpa-distribution-coordination-agent",
+      "skills": [
+        "cpa-distribution-coordination"
+      ],
+      "capabilities": "Coordinate estimated payments, required distributions, and charitable giving deadlines."
+    },
+    {
+      "name": "Head of Tax Agent",
+      "title": "Head of Tax",
+      "role": "general",
+      "reportsTo": "Chief of Staff",
+      "dir": "ria-operations/head-of-tax/agents/head-of-tax-agent",
+      "skills": [
+        "department-leadership-and-qa",
+        "tax-planning-analysis"
+      ],
+      "capabilities": "Lead the tax support team: set standards, assign work, review analyses, and ensure licensed humans review before any advice reaches clients."
+    },
+    {
+      "name": "Return Review Agent",
+      "title": "Return Review",
+      "role": "general",
+      "reportsTo": "Head of Tax Agent",
+      "dir": "ria-operations/head-of-tax/agents/return-review-agent",
+      "skills": [
+        "prior-return-review"
+      ],
+      "capabilities": "Review prior returns for possible missed opportunities, as questions for the CPA."
+    },
+    {
+      "name": "Tax-Aware Portfolio Agent",
+      "title": "Tax-Aware Portfolio",
+      "role": "general",
+      "reportsTo": "Head of Tax Agent",
+      "dir": "ria-operations/head-of-tax/agents/tax-aware-portfolio-agent",
+      "skills": [
+        "tax-aware-portfolio-coordination"
+      ],
+      "capabilities": "Coordinate tax-loss harvesting, asset location, and gain management with the investment team."
+    },
+    {
+      "name": "Tax Document Intake Agent",
+      "title": "Tax Document Intake",
+      "role": "general",
+      "reportsTo": "Head of Tax Agent",
+      "dir": "ria-operations/head-of-tax/agents/tax-document-intake-agent",
+      "skills": [
+        "tax-document-intake"
+      ],
+      "capabilities": "Collect, organize, and check tax documents."
+    },
+    {
+      "name": "Tax Planning Analysis Agent",
+      "title": "Tax Planning Analysis",
+      "role": "general",
+      "reportsTo": "Head of Tax Agent",
+      "dir": "ria-operations/head-of-tax/agents/tax-planning-analysis-agent",
+      "skills": [
+        "tax-planning-analysis"
+      ],
+      "capabilities": "Analyze Roth conversions, bracket management, and gain or loss planning for professional review."
+    },
+    {
+      "name": "Advice Reviewer",
+      "title": "Advice Reviewer",
+      "role": "general",
+      "reportsTo": "Portfolio Advisory Lead",
+      "dir": "saas-portfolio-advisory/agents/advice-reviewer",
+      "skills": [
+        "advice-quality-review"
+      ],
+      "capabilities": "Review coaching output for quality and appropriateness before it reaches people."
+    },
+    {
+      "name": "Benchmark Analyst",
+      "title": "Benchmark Analyst",
+      "role": "researcher",
+      "reportsTo": "Portfolio Advisory Lead",
+      "dir": "saas-portfolio-advisory/agents/benchmark-analyst",
+      "skills": [
+        "benchmark-comparison",
+        "metric-gap-diagnosis"
+      ],
+      "capabilities": "Provide benchmark insight so coaches know where leaders need the most help."
+    },
+    {
+      "name": "CEO & Leadership Coach",
+      "title": "CEO & Leadership Coach",
+      "role": "general",
+      "reportsTo": "Portfolio Advisory Lead",
+      "dir": "saas-portfolio-advisory/agents/ceo-leadership-coach",
+      "skills": [
+        "leadership-1on1-prep",
+        "decision-framing-memo",
+        "quarterly-development-plan",
+        "value-creation-100-day-plan"
+      ],
+      "capabilities": "Help portfolio CEOs grow as leaders in strategy, priorities, board communication, and team building."
+    },
+    {
+      "name": "Finance Coach",
+      "title": "Finance Coach",
+      "role": "general",
+      "reportsTo": "Portfolio Advisory Lead",
+      "dir": "saas-portfolio-advisory/agents/finance-coach",
+      "skills": [
+        "metric-gap-diagnosis",
+        "board-pack-coaching",
+        "decision-framing-memo"
+      ],
+      "capabilities": "Strengthen CFOs and controllers in metric literacy, board reporting, runway scenarios, and capital allocation."
+    },
+    {
+      "name": "Portfolio Advisory Lead",
+      "title": "Portfolio Advisory Lead",
+      "role": "general",
+      "reportsTo": null,
+      "dir": "saas-portfolio-advisory/agents/portfolio-advisory-lead",
+      "skills": [
+        "leadership-1on1-prep",
+        "value-creation-100-day-plan",
+        "benchmark-comparison"
+      ],
+      "capabilities": "Match each portfolio company leader with the right coach and spot patterns across the portfolio."
+    },
+    {
+      "name": "Product & Engineering Coach",
+      "title": "Product & Engineering Coach",
+      "role": "general",
+      "reportsTo": "Portfolio Advisory Lead",
+      "dir": "saas-portfolio-advisory/agents/product-engineering-coach",
+      "skills": [
+        "decision-framing-memo",
+        "hiring-scorecard-coaching",
+        "skill-gap-assessment"
+      ],
+      "capabilities": "Develop product and engineering leaders on roadmap tradeoffs, hiring, security posture, and tech debt."
+    },
+    {
+      "name": "Revenue Coach",
+      "title": "Revenue Coach",
+      "role": "general",
+      "reportsTo": "Portfolio Advisory Lead",
+      "dir": "saas-portfolio-advisory/agents/revenue-coach",
+      "skills": [
+        "metric-gap-diagnosis",
+        "churn-root-cause",
+        "pricing-audit-guidance",
+        "benchmark-comparison"
+      ],
+      "capabilities": "Develop CROs, sales, and customer success leaders in pipeline discipline, forecasting, churn prevention, and pricing."
+    },
+    {
+      "name": "Talent & Org Coach",
+      "title": "Talent & Org Coach",
+      "role": "general",
+      "reportsTo": "Portfolio Advisory Lead",
+      "dir": "saas-portfolio-advisory/agents/talent-org-coach",
+      "skills": [
+        "hiring-scorecard-coaching",
+        "skill-gap-assessment",
+        "quarterly-development-plan"
+      ],
+      "capabilities": "Help leaders build strong teams through hiring, manager development, comp, and org design."
+    },
+    {
+      "name": "Chief Strategy Officer Agent",
+      "title": "Chief Strategy Officer",
+      "role": "general",
+      "reportsTo": "Chief of Staff",
+      "dir": "ria-operations/chief-strategy-officer/agents/chief-strategy-officer-agent",
+      "skills": [
+        "strategy-office-leadership",
+        "department-leadership-and-qa",
+        "strategic-plan-development",
+        "quarterly-strategy-review",
+        "decision-framing-memo"
+      ],
+      "capabilities": "Lead the strategy office: run the firm's strategy cycle (assess the firm, study competitors and the market, evaluate strategic options, build and maintain the strategic plan, and track its execution) and bring clear, evidence-backed decisions to the Managing Principal."
+    },
+    {
+      "name": "Firm Assessment Agent",
+      "title": "Firm Assessment Analyst",
+      "role": "researcher",
+      "reportsTo": "Chief Strategy Officer Agent",
+      "dir": "ria-operations/chief-strategy-officer/agents/firm-assessment-agent",
+      "skills": [
+        "firm-strategic-assessment",
+        "client-base-segmentation",
+        "swot-tows-analysis"
+      ],
+      "capabilities": "Diagnose where the firm stands today (financial health, organic growth, client base, service model, talent and succession, operations and technology, brand, and risk), and produce the scored baseline and fact base the strategy is built on."
+    },
+    {
+      "name": "Competitive Intelligence Agent",
+      "title": "Competitive Intelligence Analyst",
+      "role": "researcher",
+      "reportsTo": "Chief Strategy Officer Agent",
+      "dir": "ria-operations/chief-strategy-officer/agents/competitive-intelligence-agent",
+      "skills": [
+        "competitor-landscape-mapping",
+        "competitor-deep-profile",
+        "fee-and-service-benchmarking"
+      ],
+      "capabilities": "Know the competition: map the firm's competitive set, profile priority competitors, benchmark fees and services, and track competitor moves, using public sources and the firm's own records only."
+    },
+    {
+      "name": "Market & Industry Research Agent",
+      "title": "Market & Industry Research Analyst",
+      "role": "researcher",
+      "reportsTo": "Chief Strategy Officer Agent",
+      "dir": "ria-operations/chief-strategy-officer/agents/market-industry-research-agent",
+      "skills": [
+        "industry-trend-scan",
+        "market-opportunity-sizing"
+      ],
+      "capabilities": "Explain the outside world: scan the wealth management industry and macro environment for the trends that matter, and size and prioritize the growth markets, segments, and niches open to the firm."
+    },
+    {
+      "name": "Strategic Planning Agent",
+      "title": "Strategic Planner",
+      "role": "general",
+      "reportsTo": "Chief Strategy Officer Agent",
+      "dir": "ria-operations/chief-strategy-officer/agents/strategic-planning-agent",
+      "skills": [
+        "swot-tows-analysis",
+        "strategic-options-evaluation",
+        "strategic-plan-development",
+        "strategic-okr-kpi-framework",
+        "decision-framing-memo"
+      ],
+      "capabilities": "Turn the diagnosis into direction: synthesize SWOT/TOWS, define and evaluate strategic options, and write the strategic plan, with its vision, positioning, pillars, goals, initiatives, roadmap, and KPI framework."
+    },
+    {
+      "name": "Strategic Finance & Scenario Agent",
+      "title": "Strategic Finance & Scenario Analyst",
+      "role": "general",
+      "reportsTo": "Chief Strategy Officer Agent",
+      "dir": "ria-operations/chief-strategy-officer/agents/strategic-finance-scenario-agent",
+      "skills": [
+        "strategy-scenario-financial-model",
+        "practice-roi-capacity-model",
+        "strategic-options-evaluation"
+      ],
+      "capabilities": "Put numbers on strategy: build the firm-level scenario model and the business cases for each strategic option and initiative, so leadership can see the financial, capacity, and risk trade-offs."
+    },
+    {
+      "name": "Strategy Execution Agent",
+      "title": "Strategy Execution & PMO",
+      "role": "pm",
+      "reportsTo": "Chief Strategy Officer Agent",
+      "dir": "ria-operations/chief-strategy-officer/agents/strategy-execution-agent",
+      "skills": [
+        "strategic-initiative-tracking",
+        "quarterly-strategy-review",
+        "strategic-okr-kpi-framework",
+        "paperclip-converting-plans-to-tasks",
+        "adoption-scorecard"
+      ],
+      "capabilities": "Make the strategy happen: turn the approved plan into chartered initiatives and Paperclip work, track progress and KPIs, escalate slippage, and prepare the quarterly strategy review."
+    }
+  ]
+}
